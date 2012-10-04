@@ -1,5 +1,7 @@
 ## Configuring Cedar output
 
+Cedar can be configured to output test results in different ways.  You can also configure Cedar to add your own custom matchers.
+
 ### Running iOS tests suites in headless mode
 
 * By default, when you run an iOS test suite target, the results are displayed in a UITableView
