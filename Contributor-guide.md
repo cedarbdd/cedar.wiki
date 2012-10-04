@@ -1,8 +1,8 @@
-We welcome your contributions - Thanks for helping make Cedar a better project for everyone. Please review the backlog (https://www.pivotaltracker.com/projects/77775), issues list (https://github.com/pivotal/cedar/issues) and discussion list (http://groups.google.com/group/cedar-discuss) before reporting issues or starting work. What you're looking for may already have been done. If it hasn't, the community can help make your contribution better.
+We welcome your contributions - Thanks for helping make Cedar a better project for everyone. Please review the (backlog)[https://www.pivotaltracker.com/projects/77775], (issues list)[https://github.com/pivotal/cedar/issues] and (discussion list)[http://groups.google.com/group/cedar-discuss] before reporting issues or starting work. What you're looking for may already have been done. If it hasn't, the community can help make your contribution better.
 
 ## Reporting issues
 
-Please report problems to the issues list (https://github.com/pivotal/cedar/issues).
+Please report problems to the (issues list)[https://github.com/pivotal/cedar/issues].
 
 ## Updating documentation
 
@@ -32,5 +32,5 @@ In order to make changes, you need to get your development environment set up, m
 
 When you have finished making your changes and testing them, go to your forked repo on github and issue a pull request for the branch containing your changes.  Please keep in mind the following before submitting your pull request:
 
-* Please include tests.  They help us understand your intent and prevent future changes from breaking your work.
+* Please include tests.  They help us understand your intent and prevent future changes from breaking your work.  Changes without tests are usually ignored.
 * Please ensure all tests pass (via `rake`) before making a pull request.  Your contribution shouldn't break Cedar for other users.
