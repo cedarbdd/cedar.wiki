@@ -1,6 +1,4 @@
-# Cedar
-
-## BDD style testing for Objective-C
+## Cedar, BDD style testing for Objective-C
 
 Cedar is a self-contained behavior driven development (BDD) framework for Objective-C.  It provides improvements in clarity and better organizational facilities than the tools provided by OCUnit.  It comes with built-in matchers, test doubles and fakes.
 
