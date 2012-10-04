@@ -20,7 +20,7 @@ describe(@"Cedar", ^{
 * [[Troubleshooting]]
 
 ## Maintainers
-* [Adam Milligan](mailto:adam@pivotallabs.com) ([infews](http://github.com/amilligan)), Pivotal Labs
+* [Adam Milligan](mailto:adam@pivotallabs.com) ([amilligan](http://github.com/amilligan)), Pivotal Labs
 * [Sam Coward](mailto:scoward@pivotallabs.com) ([idoru](http://github.com/idoru)), Pivotal Labs
 * [Dmitriy Kalinin](mailto:dmitriy@pivotallabs.com) ([cppforlife](http://github.com/cppforlife)), Pivotal Labs
 * [John Barker](mailto:jbarker@pivotallabs.com) ([excepttheweasel](http://github.com/excepttheweasel)), Pivotal Labs
