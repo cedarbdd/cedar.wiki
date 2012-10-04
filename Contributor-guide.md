@@ -1,8 +1,8 @@
-We welcome your contributions - Thanks for helping make Cedar a better project for everyone. Please review the (backlog)[https://www.pivotaltracker.com/projects/77775], (issues list)[https://github.com/pivotal/cedar/issues] and (discussion list)[http://groups.google.com/group/cedar-discuss] before reporting issues or starting work. What you're looking for may already have been done. If it hasn't, the community can help make your contribution better.
+We welcome your contributions - Thanks for helping make Cedar a better project for everyone. Please review the [backlog](https://www.pivotaltracker.com/projects/77775), [issues list](https://github.com/pivotal/cedar/issues) and [discussion list](http://groups.google.com/group/cedar-discuss) before reporting issues or starting work. What you're looking for may already have been done. If it hasn't, the community can help make your contribution better.
 
 ## Reporting issues
 
-Please report problems to the (issues list)[https://github.com/pivotal/cedar/issues].
+Please report problems to the [issues list](https://github.com/pivotal/cedar/issues).
 
 ## Updating documentation
 
