@@ -1,10 +1,10 @@
 ## Installation
 
-First, follow the [[Installation]] instructions if you haven't already done so on your system.
+First, follow the [[Installation]] instructions if you haven't already done so before.
 
 ## Creating test targets
 
-There are different targets for running tests against OS X and iOS.  Create the targets that make the most sense for your project.
+There are different targets for running tests against OS X and iOS.  Create the target(s) that make the most sense for your project.
 
 ### Non-iOS (OS X) testing
 
