@@ -53,6 +53,34 @@ When your run your specs, you should see output in the console or iOS simulator 
 
 At this point, you can add your own specs to your new target.  Check out [[Writing Specs]] for more details on what is possible.  ExampleSpec.mm is purely for demonstration purposes and can be deleted.
 
+## Code Snippets
+
+Code snippets are installed as part of Cedar.  These are installed into
+`~/Library/Developer/XCode/UserData/CodeSnippets`.
+
+Here's a list of the completion shortcuts and what they do:
+
+| Shortcut | Yields...
+| -------- | ------------------------------------
+| cdesc    | describe
+| ccont    | context
+| cit      | example (it with block)
+| cbef     | beforeEach
+| caft     | afterEach
+| cshare   | sharedExamplesFor
+| cbl      | itShouldBehaveLike
+| cpend    | pending example (it with PENDING)
+| PENDING  | expands PENDING into an empty block
+
+All of the above constructs are described in [[Writing Specs]]
+
+## Command line automation
+
+The `Rakefile` from the Cedar project contains useful rake tasks that let you run 
+cedar specs from the command line.  The `ocunit:logic` and `ocunit:application` tasks 
+demonstrate how you can run OCUnit style test bundles.  The `specs` and `uispecs` tasks 
+show how you can run cedar test suites.
+
 ## Focused specs
 
 Sometimes when debugging or developing a new feature it is useful to run only a
