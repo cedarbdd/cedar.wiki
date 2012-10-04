@@ -34,3 +34,4 @@ When you have finished making your changes and testing them, go to your forked r
 
 * Please include tests.  They help us understand your intent and prevent future changes from breaking your work.  Changes without tests are usually ignored.
 * Please ensure all tests pass (via `rake`) before making a pull request.  Your contribution shouldn't break Cedar for other users.
+* Please ensure all trailing whitespace characters are removed from your changes.
