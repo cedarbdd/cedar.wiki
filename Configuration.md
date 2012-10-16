@@ -12,6 +12,10 @@ Cedar can be configured to output test results in different ways.  You can also 
   * Select Run > Arguments
   * Add `CEDAR_HEADLESS_SPECS` to the Environment section.
 
+### Faster Failure Reporting
+
+Set the `CEDAR_REPORT_FAILURES_IMMEDIATELY` environment variable to have Cedar print failure details before finishing running all tests.
+
 ### Output Verbosity
 
 When running in headless mode by default Cedar uses `CDRDefaultReporter` to
