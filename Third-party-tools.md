@@ -1,0 +1,7 @@
+These Xcode plugins help to speed up your Cedar workflow.
+
+[CedarShortcuts](https://github.com/cppforlife/CedarShortcuts)
+Adds several shortcut keys for running focused specs and easily navigating between specs and their corresponding implementation files.
+
+[BetterConsole](https://github.com/cppforlife/BetterConsole)
+Detects file location references (e.g. /Users/Zaphod/MyClass.m:7) in turns them into clickable links.
