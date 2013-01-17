@@ -18,6 +18,7 @@ describe(@"Cedar", ^{
 * [[Configuration]]
 * [[Contributor Guide]]
 * [[Troubleshooting]]
+* [[Third Party Tools]]
 
 ## Maintainers
 * [Adam Milligan](mailto:adam@pivotallabs.com) ([amilligan](http://github.com/amilligan)), Pivotal Labs
