@@ -300,7 +300,7 @@ describe(@"An apple", ^{
 
 ## Doubles
 
-Doubles provide a way for you record the messages sent to an object so that you can verify them later.  You can also create a fake of a class or protocol and use it in place of a real object.
+Doubles provide a way for you record the messages sent to an object so that you can verify them later.  You can also create a fake of a class or protocol and use it in place of a real object.  This makes them extremely useful in isolating your object under test.  If you want to learn how test doubles can be used a good place to start is Martin Fowler's seminal [Mocks Aren't Stubs](http://martinfowler.com/articles/mocksArentStubs.html).
 
 ```objective-c
 spy_on(someInstance);
