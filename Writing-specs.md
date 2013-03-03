@@ -351,6 +351,18 @@ someInstance should have_received(@selector(someMethod:)).with(Arguments::anythi
 someInstance should have_received(@selector(someMethod:)).with(Arguments::any([NSString class]));
 ```
 
+If you need to, you can also reset the messages captured by a double:
+
+```objective-c
+[(id<CedarDouble>)spy reset_sent_messages];
+```
+
+You can also access the list of captured messages (as NSInvocation objects):
+
+```objective-c
+NSArray *messages = [(id<CedarDouble>)spy sent_messages];
+```
+
 ## Pending specs
 
 If you'd like to specify but not implement an example you can do so like this:
