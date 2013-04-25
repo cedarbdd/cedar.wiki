@@ -36,9 +36,9 @@ Example failure:
     error: no matching function for call to 'CDR_expect'
     note: candidate template ignored: substitution failure [with T = SOME_TYPE]
 
-This is caused by a C++ compiler bug in versions of Xcode prior to 4.5 when ARC is enabled and you use a Cedar matcher.  You have 3 ways to avoid this problem:
+This is caused by a C++ compiler bug in versions of Xcode prior to 4.6 when ARC is enabled and you use a Cedar matcher.  You have 3 ways to avoid this problem:
 
-1. Switch to Xcode 4.5
+1. Switch to Xcode 4.6 (or the latest version)
 
 2. Disable ARC for your spec files, but continue to use it for your application code.  You can do this by selecting spec files in the target's "Compile Sources" build phase and adding the compiler flag `-fno-objc-arc`.  You can help ensure that you do this by creating a `SpecHelper.h` file in your spec target that you `#import` into every spec which contains this guard:
 
