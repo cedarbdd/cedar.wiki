@@ -39,7 +39,7 @@ Example failures:
     FAILURE …
     Attempt to compare non-pointer type to nil
 
-This is caused by a C++ compiler bug in all current versions of Xcode when ARC is enabled and you use a Cedar matcher like be_same_instance_as or be_nil with an Objective-C object.  You have 3 ways around this problem:
+This is caused by a [C++ compiler bug in all current versions of Xcode](https://gist.github.com/idoru/5470286) when ARC is enabled and you use a Cedar matcher like be_same_instance_as or be_nil with an Objective-C object.  You have 3 ways around this problem:
 
 1. Use an indirect comparison and check for truthiness.  For example:
     foo == bar should be_truthy; //instead of foo should be_same_instance_as(bar)
