@@ -30,15 +30,40 @@ This error can happen when you have a spec bundle which is run against code buil
 
 You should ensure that you're running your tests against code built with this configuration setting set to No.  This should be the default if you're building with the Debug configuration.
 
+### be_same_instance_as / be_nil fails complaining pointer arguments are non-pointers
+Example failures:
+
+    FAILURE …
+    Attempt to compare non-pointer type for sameness.
+
+    FAILURE …
+    Attempt to compare non-pointer type to nil
+
+This is caused by a C++ compiler bug in all current versions of Xcode when ARC is enabled and you use a Cedar matcher like be_same_instance_as or be_nil with an Objective-C object.  You have 3 ways around this problem:
+
+1. Use an indirect comparison and check for truthiness.  For example:
+    foo == bar should be_truthy; //instead of foo should be_same_instance_as(bar)
+    foo == nil should be_truthy; //instead of foo should be_nil
+
+2. Disable ARC for your spec files, but continue to use it for your application code.  You can do this by selecting spec files in the target's "Compile Sources" build phase and adding the compiler flag `-fno-objc-arc`.  You can help ensure that you do this by creating a `SpecHelper.h` file in your spec target that you `#import` into every spec which contains this guard:
+
+        #if __has_feature(objc_arc)
+            #error ARC must be disabled for specs!
+        #endif
+
+3. Use another matcher library like [Expecta](http://github.com/petejkim/expecta).  Just remove the following line from your spec files:
+
+        using namespace Cedar::Matchers;
+
 ### No matching function to call
 Example failure:
 
     error: no matching function for call to 'CDR_expect'
     note: candidate template ignored: substitution failure [with T = SOME_TYPE]
 
-This is caused by a C++ compiler bug in versions of Xcode prior to 4.6 when ARC is enabled and you use a Cedar matcher.  You have 3 ways to avoid this problem:
+This is caused by a C++ compiler bug in versions of Xcode prior to 4.5 when ARC is enabled and you use a Cedar matcher.  You have 3 ways to avoid this problem:
 
-1. Switch to Xcode 4.6 (or the latest version)
+1. Switch to Xcode >= 4.5
 
 2. Disable ARC for your spec files, but continue to use it for your application code.  You can do this by selecting spec files in the target's "Compile Sources" build phase and adding the compiler flag `-fno-objc-arc`.  You can help ensure that you do this by creating a `SpecHelper.h` file in your spec target that you `#import` into every spec which contains this guard:
 
