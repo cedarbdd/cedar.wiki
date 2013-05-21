@@ -11,15 +11,15 @@ Writing specs is very similar to writing OCUnit tests, except that the language 
 Your newly created spec should look a little like this:
 
 ```objective-c
-#import "MyNumberSequencer.h"
+#import "NumberSequencer.h"
 
 using namespace Cedar::Matchers;
 using namespace Cedar::Doubles;
 
-SPEC_BEGIN(MyNumberSequencerSpec)
+SPEC_BEGIN(NumberSequencerSpec)
 
-describe(@"MyNumberSequencerSpec", ^{
-    __block MyNumberSequencerSpec * myNumberSequencer;
+describe(@"NumberSequencer", ^{
+    __block NumberSequencer *model;
 
     beforeEach(^{
 
@@ -34,11 +34,11 @@ SPEC_END
 You can add a single test (we call these examples) by placing an `it` block within the `describe` block:
 
 ```objective-c
-describe(@"MyNumberSequencerSpec", ^{
-    __block MyNumberSequencerSpec * myNumberSequencer;
+describe(@"NumberSequencer", ^{
+    __block NumberSequencer *myNumberSequencer;
 
     it(@"nextAfter: returns the next integer greater than the argument", ^{
-        myNumberSequencer = [[MyNumberSequencer alloc] init];
+        myNumberSequencer = [[NumberSequencer alloc] init];
         [myNumberSequencer nextAfter:2] should equal(3);
     });
 });
@@ -49,11 +49,11 @@ describe(@"MyNumberSequencerSpec", ^{
 If you have setup which is common to many tests, put this in a `beforeEach` block to save duplication and reduce individual tests to their salient details.  `beforeEach` blocks run before each test.
 
 ```objective-c
-describe(@"MyNumberSequencerSpec", ^{
-    __block MyNumberSequencerSpec * myNumberSequencer;
+describe(@"NumberSequencer", ^{
+    __block NumberSequencer *myNumberSequencer;
 
     beforeEach(^{
-        myNumberSequencer = [[MyNumberSequencer alloc] init];
+        myNumberSequencer = [[NumberSequencer alloc] init];
     });
 
     it(@"nextAfter: returns the smallest integer greater than the argument", ^{
@@ -71,12 +71,12 @@ describe(@"MyNumberSequencerSpec", ^{
 If your class behaves differently in different contexts, you can nest `describe` blocks with different `beforeEach` blocks.  You can also use `context` blocks, which is an alias for `describe` which often conveys intent more clearly:
 
 ```objective-c
-describe(@"MyNumberSequencerSpec", ^{
-    __block MyNumberSequencerSpec * myNumberSequencer;
+describe(@"NumberSequencer", ^{
+    __block NumberSequencer *myNumberSequencer;
 
     describe(@"when created with the default constructor", ^{
         beforeEach(^{
-            myNumberSequencer = [[MyNumberSequencer alloc] init];
+            myNumberSequencer = [[NumberSequencer alloc] init];
         });
 
         it(@"nextAfter: returns the smallest integer greater than the argument", ^{
@@ -90,7 +90,7 @@ describe(@"MyNumberSequencerSpec", ^{
 
     context(@"when constructed with an interval", ^{
         beforeEach(^{
-            myNumberSequencer = [[MyNumberSequencer alloc] initWithInterval:2];
+            myNumberSequencer = [[NumberSequencer alloc] initWithInterval:2];
         });
 
         it(@"nextAfter: returns the sum of the argument and the interval", ^{
@@ -113,7 +113,7 @@ You can also provide an `afterEach` block which is run after each `it` block.  T
 In many cases you have some housekeeping you'd like to take care of before every spec in your entire
 suite.  For example, loading fixtures or resetting a global variable.  Cedar will look for the
 `+beforeEach` and `+afterEach` class methods on every class it loads; you can add this class method
-onto any class you compile into your specs and Cedar will run it.  This allows spec libraries to
+onto any class you compile into your specs and Cedar will run it.  This allows spec libraries and helpers to
 provide global `+beforeEach` and `+afterEach` methods specific to their own functionality, and they
 will run automatically.
 
@@ -122,39 +122,60 @@ the `+beforeEach` and/or `+afterEach` methods.
 
 ## Matchers
 
-Cedar's matchers are what allows your test to make assertions like the following:
+Cedar's matchers allow you to perform assertions in your tests with two different flavors of syntax, depending on your style preferences.  Many developers are accustomed to writing assertions as expectations in the spirit of behavior-driven development; Cedar has a rich DSL of expectations which can also be expressed in a `should` syntax which should be comfortable for developers coming from RSpec.
+
 ```objective-c
-[myNumberSequencer nextAfter:2] should equal(4);
-//OR
 expect([myNumberSequencer nextAfter:2]).to(equal(4));
+// can also be expressed as:
+[myNumberSequencer nextAfter:2] should equal(4);
 ```
 
 These matchers use C++ templates to circumvent type issues that plague other
-matcher libraries.  For example, rather than this (OCHamcrest):
+matcher libraries, inspired by our experiences using OCHamcrest over the years:
 
 ```objective-c
+//OCHamcrest examples:
 assertThat(aString, equalTo(@"something"));
 assertThatInt(anInteger, equalToInt(7));
-assertThatInt(anInteger, isNot(equalToInt(9)));
-assertThatBool(aBoolean, equalTo(YES));
+assertThatInt([anIntegerValueObject intValue], isNot(equalToInt(9)));
+assertThatBool(aBoolean, equalToBool(YES));
+assertThat(myCollection, isNot(hasItem(thisThing)));
 ```
 
-you can write the following:
+Mercifully, Cedar enables you to write the following instead:
 
 ```objective-c
 expect(aString).to(equal(@"something"));
 expect(anInteger).to(equal(7));
-expect(anInteger).to_not(equal(9));
+expect(anIntegerValueObject).to_not(equal(9));
 expect(aBoolean).to(equal(YES));
 ```
 
-although you would more likely write the last line as:
+Although you would more likely write the last line as:
 
 ```objective-c
 expect(aBoolean).to(be_truthy());
 ```
 
-Here is a list of built-in matchers you can use:
+The "should" syntax is particularly pleasing for testing collections:
+
+```objective-c
+myCollection should_not contain(thisThing);
+```
+
+In many cases function call parentheses may be omitted when using the "should" syntax when there is no argument to pass:
+
+```objective-c
+aBoolean should be_truthy;
+```
+
+The matchers also support automatic boxing/unboxing of primitive types:
+
+```objective-c
+expect([NSNumber numberWithInt:42]).to(equal(42));
+```
+
+Here is a list of built-in matchers you can use.  Note that all of these can be used with the "should" syntax in addition to `expect(...)` as written below:
 
 ```objective-c
 expect(...).to(be_nil());
@@ -198,7 +219,7 @@ expect(...).to(be_empty());
 expect(^{ ... }).to(raise_exception([NSInternalInconsistencyException class]));
 ```
 
-These matchers use C++ templates for type deduction.  If you're migrating from an older version of Cedar, you should:
+These matchers use C++ templates for type deduction, which requires that your spec files be Objective-C++ and use the Cedar::Matchers namespace.  If you're migrating from an older version of Cedar, you should:
 
 * Change the file extension for each of your spec files from .m to .mm (this will tell the
   compiler that the file contains C++ code).
@@ -221,12 +242,6 @@ is imported (usually in the spec target's pre-compiled header, or at the top of 
 That will prevent Cedar from defining a macro that overrides that
 library's expect function.
 
-Note: If you prefer RSpec's `should` syntax you can write your expectations as follows:
-
-```objective-c
-1 + 2 should equal(3);
-glass should_not be_empty();
-```
 
 ## Shared example groups
 
