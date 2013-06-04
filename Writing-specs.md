@@ -1,4 +1,4 @@
-Writing specs is very similar to writing OCUnit tests, except that the language is biased towards describing the behavior of your objects.  Cedar specs also allow you nest contexts so that it is easier and clearer to understand how your object behaves in different scenarios.
+Writing specs is very similar to writing OCUnit tests, except that the language is biased towards describing the behavior of your objects.  Cedar specs also allow you to nest contexts so that it is easier to understand how your object behaves in different scenarios.
 
 ## Creating a new spec file
 
