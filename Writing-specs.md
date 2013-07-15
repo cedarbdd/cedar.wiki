@@ -122,12 +122,14 @@ the `+beforeEach` and/or `+afterEach` methods.
 
 ## Matchers
 
-Cedar's matchers allow you to perform assertions in your tests with two different flavors of syntax, depending on your style preferences.  Many developers are accustomed to writing assertions as expectations in the spirit of behavior-driven development; Cedar has a rich DSL of expectations which can also be expressed in a `should` syntax which should be comfortable for developers coming from RSpec.
+Cedar's matchers allow you to perform assertions in your tests with two different flavors of syntax, depending on your style preferences.  Many developers are accustomed to writing assertions as expectations in the spirit of behavior-driven development; Cedar has a rich DSL of expectations which can be expressed with a concise `should` syntax which should be comfortable for developers coming from RSpec.  If you prefer to express your expectations in a more functional-style, you can also use `expect` `to` syntax:
 
 ```objective-c
-expect([myNumberSequencer nextAfter:2]).to(equal(4));
-// can also be expressed as:
+// preferred "should" syntax
 [myNumberSequencer nextAfter:2] should equal(4);
+
+// can also be expressed as:
+expect([myNumberSequencer nextAfter:2]).to(equal(4));
 ```
 
 These matchers use C++ templates to circumvent type issues that plague other
@@ -145,78 +147,70 @@ assertThat(myCollection, isNot(hasItem(thisThing)));
 Mercifully, Cedar enables you to write the following instead:
 
 ```objective-c
-expect(aString).to(equal(@"something"));
-expect(anInteger).to(equal(7));
-expect(anIntegerValueObject).to_not(equal(9));
-expect(aBoolean).to(equal(YES));
+aString should equal(@"something");
+anInteger should equal(7);
+anIntegerValueObject should_not equal(9);
+aBoolean should equal(YES);
+myCollection should_not contain(thisThing);
 ```
 
 Although you would more likely write the last line as:
 
 ```objective-c
-expect(aBoolean).to(be_truthy());
-```
-
-The "should" syntax is particularly pleasing for testing collections:
-
-```objective-c
-myCollection should_not contain(thisThing);
+aBoolean should be_truthy();
 ```
 
 In many cases function call parentheses may be omitted when using the "should" syntax when there is no argument to pass:
 
 ```objective-c
 aBoolean should be_truthy;
+collection should be_empty;
 ```
 
 The matchers also support automatic boxing/unboxing of primitive types:
 
 ```objective-c
-expect([NSNumber numberWithInt:42]).to(equal(42));
+@42 should equal(42);
+63 should equal(@63);
 ```
 
-Here is a list of built-in matchers you can use.  Note that all of these can be used with the "should" syntax in addition to `expect(...)` as written below:
+Here is a list of built-in matchers you can use.  Note that all of these can be used with the `expect` `to` syntax in addition to `should` as written below:
 
 ```objective-c
-expect(...).to(be_nil());
+    ... should be_nil;
 
-expect(...).to(be_truthy());
-expect(...).to_not(be_truthy());
+    ... should be_truthy;
+    ... should_not be_truthy;
 
-expect(...).to(equal(10));
-expect(...).to == 10; // shortcut to the above
-expect(...) == 10; // shortcut to the above
+    ... should equal(10);
+    expect(...) == 10;
 
-expect(...).to(be_greater_than(5));
-expect(...).to > 5; // shortcut to the above
-expect(...) > 5; // shortcut to the above
+    ... should be_greater_than(5);
+    expect(...) > 5;
 
-expect(...).to(be_greater_than_or_equal_to(10));
-expect(...).to(be_gte(10)); // shortcut to the above
-expect(...).to >= 10; // shortcut to the above
-expect(...) >= 10; // shortcut to the above
+    ... should be_greater_than_or_equal_to(10);
+    ... should be_gte(10); // shortcut to the above
+    expect(...) >= 10;
 
-expect(...).to(be_less_than(11));
-expect(...).to < 11; // shortcut to the above
-expect(...) < 11; // shortcut to the above
+    ... should be_less_than(11);
+    expect(...) < 11;
 
-expect(...).to(be_less_than_or_equal_to(10));
-expect(...).to(be_lte(10)); //shortcut to the above
-expect(...).to <= 10; // shortcut to the above
-expect(...) <= 10; // shortcut to the above
+    ... should be_less_than_or_equal_to(10);
+    ... should be_lte(10); //shortcut to the above
+    expect(...) <= 10;
 
-expect(...).to(be_close_to(5)); // default within(.01)
-expect(...).to(be_close_to(5).within(.02));
+    ... should be_close_to(5); // default within(.01)
+    ... should be_close_to(5).within(.02);
 
-expect(...).to(be_instance_of([NSObject class]));
-expect(...).to(be_instance_of([NSObject class]).or_any_subclass());
+    ... should be_instance_of([NSObject class]);
+    ... should be_instance_of([NSObject class]).or_any_subclass();
 
-expect(...).to(be_same_instance_as(object));
+    ... should be_same_instance_as(object);
 
-expect(...).to(contain(@"something"));
-expect(...).to(be_empty());
+    ... should contain(@"something");
+    ... should be_empty;
 
-expect(^{ ... }).to(raise_exception([NSInternalInconsistencyException class]));
+    ^{ ... } should raise_exception([NSInternalInconsistencyException class]);
 ```
 
 These matchers use C++ templates for type deduction, which requires that your spec files be Objective-C++ and use the Cedar::Matchers namespace.  If you're migrating from an older version of Cedar, you should:
