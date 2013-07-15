@@ -44,7 +44,7 @@ describe(@"NumberSequencer", ^{
 });
 ```
 
-### Extracting common setup (beforeEach)
+### Extracting common setup - beforeEach
 
 If you have setup which is common to many tests, put this in a `beforeEach` block to save duplication and reduce individual tests to their salient details.  `beforeEach` blocks run before each test.
 
@@ -65,6 +65,38 @@ describe(@"NumberSequencer", ^{
     });
 });
 ```
+
+### Extracting common setup - subjectAction blocks
+
+Generally you want each top-level describe block to describe a single method or
+action.  Often you end up calling this action in multiple places at multiple
+levels of nesting after various amounts of setup.  In this case you can use a
+`subjectAction` block to simply your specs.  A `subjectAction` block differs from
+a `beforeEach` block because you may have only one for any given example group
+(if multiple levels define a `subjectAction` block Cedar will throw an exception),
+and it will run after all `beforeEach` blocks for a given example.  For example:
+
+```objective-c
+describe(@"thing", ^{
+    __block BOOL parameter;
+
+    subjectAction(^{ [object doThingWithParameter:parameter]; });
+
+    describe(@"when something is true", ^{
+        beforeEach(^{
+            parameter = YES;
+        });
+
+        it(@"should ...", ^{
+            // ...
+        });
+    });
+});
+```
+
+
+In this case the parameter will be set to YES *before* the `subjectAction` runs.
+
 
 ### Isolating behaviors in different scenarios
 
@@ -177,40 +209,40 @@ The matchers also support automatic boxing/unboxing of primitive types:
 Here is a list of built-in matchers you can use.  Note that all of these can be used with the `expect` `to` syntax in addition to `should` as written below:
 
 ```objective-c
-    ... should be_nil;
+... should be_nil;
 
-    ... should be_truthy;
-    ... should_not be_truthy;
+... should be_truthy;
+... should_not be_truthy;
 
-    ... should equal(10);
-    expect(...) == 10;
+... should equal(10);
+expect(...) == 10;
 
-    ... should be_greater_than(5);
-    expect(...) > 5;
+... should be_greater_than(5);
+expect(...) > 5;
 
-    ... should be_greater_than_or_equal_to(10);
-    ... should be_gte(10); // shortcut to the above
-    expect(...) >= 10;
+... should be_greater_than_or_equal_to(10);
+... should be_gte(10); // shortcut to the above
+expect(...) >= 10;
 
-    ... should be_less_than(11);
-    expect(...) < 11;
+... should be_less_than(11);
+expect(...) < 11;
 
-    ... should be_less_than_or_equal_to(10);
-    ... should be_lte(10); //shortcut to the above
-    expect(...) <= 10;
+... should be_less_than_or_equal_to(10);
+... should be_lte(10); //shortcut to the above
+expect(...) <= 10;
 
-    ... should be_close_to(5); // default within(.01)
-    ... should be_close_to(5).within(.02);
+... should be_close_to(5); // default within(.01)
+... should be_close_to(5).within(.02);
 
-    ... should be_instance_of([NSObject class]);
-    ... should be_instance_of([NSObject class]).or_any_subclass();
+... should be_instance_of([NSObject class]);
+... should be_instance_of([NSObject class]).or_any_subclass();
 
-    ... should be_same_instance_as(object);
+... should be_same_instance_as(object);
 
-    ... should contain(@"something");
-    ... should be_empty;
+... should contain(@"something");
+... should be_empty;
 
-    ^{ ... } should raise_exception([NSInternalInconsistencyException class]);
+^{ ... } should raise_exception([NSInternalInconsistencyException class]);
 ```
 
 These matchers use C++ templates for type deduction, which requires that your spec files be Objective-C++ and use the Cedar::Matchers namespace.  If you're migrating from an older version of Cedar, you should:
