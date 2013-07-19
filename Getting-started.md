@@ -59,7 +59,7 @@ At this point, you can add your own specs to your new target.  Check out [[Writi
 ## Code Snippets
 
 Code snippets are installed as part of Cedar.  These are installed into
-`~/Library/Developer/XCode/UserData/CodeSnippets`.
+`~/Library/Developer/XCode/UserData/CodeSnippets` for Xcode, and `~/Library/Preferences/appCode20/templates` for AppCode.
 
 Here's a list of the completion shortcuts and what they do:
 
