@@ -154,39 +154,17 @@ the `+beforeEach` and/or `+afterEach` methods.
 
 ## Matchers
 
-Cedar's matchers allow you to perform assertions in your tests with two different flavors of syntax, depending on your style preferences.  Many developers are accustomed to writing assertions as expectations in the spirit of behavior-driven development; Cedar has a rich DSL of expectations which can be expressed with a concise `should` syntax which should be comfortable for developers coming from RSpec.  If you prefer to express your expectations in a more functional-style, you can also use `expect` `to` syntax:
-
-```objective-c
-// preferred "should" syntax
-[myNumberSequencer nextAfter:2] should equal(4);
-
-// can also be expressed as:
-expect([myNumberSequencer nextAfter:2]).to(equal(4));
-```
-
-These matchers use C++ templates to circumvent type issues that plague other
-matcher libraries, inspired by our experiences using OCHamcrest over the years:
-
-```objective-c
-//OCHamcrest examples:
-assertThat(aString, equalTo(@"something"));
-assertThatInt(anInteger, equalToInt(7));
-assertThatInt([anIntegerValueObject intValue], isNot(equalToInt(9)));
-assertThatBool(aBoolean, equalToBool(YES));
-assertThat(myCollection, isNot(hasItem(thisThing)));
-```
-
-Mercifully, Cedar enables you to write the following instead:
+Cedar's matchers allow you to perform assertions in your tests with two different flavors of syntax, depending on your style preferences.  Many developers are accustomed to writing assertions as expectations in the spirit of behavior-driven development; Cedar has a rich DSL of expectations which can be expressed with a concise `should` syntax which should be comfortable for developers coming from RSpec.  For example:
 
 ```objective-c
 aString should equal(@"something");
 anInteger should equal(7);
 anIntegerValueObject should_not equal(9);
-aBoolean should equal(YES);
 myCollection should_not contain(thisThing);
+aBoolean should equal(YES);
 ```
 
-Although you would more likely write the last line as:
+Although more idiomatically, you would write the last line as:
 
 ```objective-c
 aBoolean should be_truthy();
@@ -204,6 +182,16 @@ The matchers also support automatic boxing/unboxing of primitive types:
 ```objective-c
 @42 should equal(42);
 63 should equal(@63);
+```
+
+If you prefer to express your expectations in a more functional-style, you can also use `expect` `to` syntax:
+
+```objective-c
+// preferred "should" syntax
+[myNumberSequencer nextAfter:2] should equal(4);
+
+// can also be expressed as:
+expect([myNumberSequencer nextAfter:2]).to(equal(4));
 ```
 
 Here is a list of built-in matchers you can use.  Note that all of these can be used with the `expect` `to` syntax in addition to `should` as written below:
