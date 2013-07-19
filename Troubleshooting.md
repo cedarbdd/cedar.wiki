@@ -72,7 +72,6 @@ This is caused by a C++ compiler bug in versions of Xcode prior to 4.5 when ARC 
 1. Switch to Xcode >= 4.5
 
 2. Disable ARC for your spec files, but continue to use it for your application code.  You can do this by selecting spec files in the target's "Compile Sources" build phase and adding the compiler flag `-fno-objc-arc`.  You can help ensure that you do this by creating a `SpecHelper.h` file in your spec target that you `#import` into every spec which contains this guard:
-
 ```objective-c
 #if __has_feature(objc_arc)
 #error ARC must be disabled for specs!
