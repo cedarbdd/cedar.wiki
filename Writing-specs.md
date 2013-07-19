@@ -333,9 +333,13 @@ Doubles provide a way for you record the messages sent to an object so that you 
 
 ```objective-c
 spy_on(someInstance);
+
+// class fakes
 id<CedarDouble> fake = fake_for(someClass);
-id<CedarDouble> anotherFake = fake_for(someProtocol);
 id<CedarDouble> niceFake = nice_fake_for(someClass);
+
+// protocol fakes
+id<CedarDouble> anotherFake = fake_for(someProtocol);
 id<CedarDouble> anotherNiceFake = nice_fake_for(someProtocol);
 ```
 
