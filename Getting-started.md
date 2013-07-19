@@ -6,7 +6,7 @@ First, follow the [[Installation]] instructions if you haven't already done so b
 
 There are different targets for running tests against OS X and iOS.  Create the target(s) that make the most sense for your project.
 
-### Non-iOS (OS X) testing
+### Setting up testing for OS X
 
 * Select your project in Xcode to bring up the project editor.
 * Click on "Add Target".
@@ -21,9 +21,10 @@ There are different targets for running tests against OS X and iOS.  Create the 
   * Select the target you want the tests to run against.
   * Edit the scheme (`Cmd-<`)
   * Select Test and then add your spec bundle to the list of tests
-* You target is now set up and should include an `ExampleSpec.mm`.
+* Your target is now set up and should include an `ExampleSpec.mm`.
+* For more information on customizing your test installation, see [[Configuration]].
 
-### iOS testing
+### Setting up testing for iOS
 
 * Select your project in Xcode to bring up the project editor.
 * Click on "Add Target".
@@ -40,12 +41,14 @@ There are different targets for running tests against OS X and iOS.  Create the 
   * Edit the scheme (`Cmd-<`)
   * Select Test and then add your spec bundle to the list of tests.
 * Your target is now set up and should include an `ExampleSpec.mm`.
+* For more information on customizing your test installation, see [[Configuration]].
+
 
 ## Running specs
 
 Depending on whether you created a bundle or a suite:
   * Spec bundle: Select your app target and then select Test (`Cmd-U`) from the Product menu.
-  * Spec suite: Select your spec suite target and then select Run from the Product menu.
+  * Spec suite: Select your spec suite target and then select Run (`Cmd-R`) from the Product menu.
 
 When your run your specs, you should see output in the console or iOS simulator indicating which specs have passed and which have failed.  A newly created target should run all the specs in `ExampleSpec.mm` successfully.
 
