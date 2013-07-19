@@ -52,7 +52,7 @@ foo == nil should be_truthy; // instead of foo should be_nil
 
 ```objective-c
 #if __has_feature(objc_arc)
-    #error ARC must be disabled for specs!
+#error ARC must be disabled for specs!
 #endif
 ```
 
@@ -76,7 +76,7 @@ This is caused by a C++ compiler bug in versions of Xcode prior to 4.5 when ARC 
 
 ```objective-c
 #if __has_feature(objc_arc)
-    #error ARC must be disabled for specs!
+#error ARC must be disabled for specs!
 #endif
 ```
 
