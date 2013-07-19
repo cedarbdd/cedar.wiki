@@ -90,9 +90,11 @@ Sometimes when debugging or developing a new feature it is useful to run only a
 subset of your tests.  That can be achieved by marking any number of examples
 with an 'f'. You can use `fit`, `fdescribe` and `fcontext` like this:
 
-          fit(@"should do something eventually", ^{
-              // ...
-          });
+```objective-c
+fit(@"should do something eventually", ^{
+    // ...
+});
+```
 
 If your test suite has at least one focused example, all focused examples will
 run and non-focused examples will be skipped and reported as such (shown as '>'
