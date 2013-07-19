@@ -58,7 +58,9 @@ foo == nil should be_truthy; // instead of foo should be_nil
 ```objective-c
         using namespace Cedar::Matchers;
 ```
+
 ### No matching function to call
+
 Example failure:
 ```objective-c
 error: no matching function for call to 'CDR_expect'
