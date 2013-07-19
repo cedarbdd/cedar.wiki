@@ -398,6 +398,8 @@ someInstance should_not have_received("someMethod:").with(y);
 More examples:
 
 ```objective-c
+//both forms below are equivalent
+someInstance should have_received("someMethod:withSecondArg:").with(x, y);
 someInstance should have_received("someMethod:withSecondArg:").with(x).and_with(y);
 
 someInstance should have_received("someMethod:").with(Arguments::anything);
