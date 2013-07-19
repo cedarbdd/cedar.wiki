@@ -80,7 +80,6 @@ This is caused by a C++ compiler bug in versions of Xcode prior to 4.5 when ARC 
 ```
 
 3. Use another matcher library like [Expecta](http://github.com/petejkim/expecta).  Just remove the following line from your spec files:
-
 ```objective-c
 using namespace Cedar::Matchers;
 ```
