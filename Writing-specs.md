@@ -71,7 +71,7 @@ describe(@"NumberSequencer", ^{
 Generally you want each top-level describe block to describe a single method or
 action.  Often you end up calling this action in multiple places at multiple
 levels of nesting after various amounts of setup.  In this case you can use a
-`subjectAction` block to simply your specs.  A `subjectAction` block differs from
+`subjectAction` block to simplify your specs.  A `subjectAction` block differs from
 a `beforeEach` block because you may have only one for any given example group
 (if multiple levels define a `subjectAction` block Cedar will throw an exception),
 and it will run after all `beforeEach` blocks for a given example.  For example:
