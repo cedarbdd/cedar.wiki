@@ -42,14 +42,19 @@ Example failures:
 This is caused by a [C++ compiler bug in all current versions of Xcode](https://gist.github.com/idoru/5470286) when ARC is enabled and you use a Cedar matcher like be_same_instance_as or be_nil with an Objective-C object.  You have 3 ways around this problem:
 
 1. Use an indirect comparison and check for truthiness.  For example:
-    foo == bar should be_truthy; //instead of foo should be_same_instance_as(bar)
-    foo == nil should be_truthy; //instead of foo should be_nil
+
+```objective-c
+foo == bar should be_truthy; //instead of foo should be_same_instance_as(bar)
+foo == nil should be_truthy; //instead of foo should be_nil
+```
 
 2. Disable ARC for your spec files, but continue to use it for your application code.  You can do this by selecting spec files in the target's "Compile Sources" build phase and adding the compiler flag `-fno-objc-arc`.  You can help ensure that you do this by creating a `SpecHelper.h` file in your spec target that you `#import` into every spec which contains this guard:
 
-        #if __has_feature(objc_arc)
-            #error ARC must be disabled for specs!
-        #endif
+```objective-c
+#if __has_feature(objc_arc)
+    #error ARC must be disabled for specs!
+#endif
+```
 
 3. Use another matcher library like [Expecta](http://github.com/petejkim/expecta).  Just remove the following line from your spec files:
 
