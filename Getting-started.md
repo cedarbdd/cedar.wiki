@@ -79,10 +79,31 @@ All of the above constructs are described in [[Writing Specs]]
 
 ## Command line automation
 
-The `Rakefile` from the Cedar project contains useful rake tasks that let you run 
-cedar specs from the command line.  The `ocunit:logic` and `ocunit:application` tasks 
-demonstrate how you can run OCUnit style test bundles.  The `specs` and `uispecs` tasks 
-show how you can run cedar test suites.
+Every Cedar target added to your project contains a Rakefile in its folder which you can use to run your specs from the command line.  This is especially useful for running your tests on a [Continuous Integration](http://en.wikipedia.org/wiki/Continuous_Integration_Server) server.  
+
+The task in the Rakefile which runs your tests has the same name as the test target you added to your project.  You may wish to create a top-level Rakefile in your project's directory which contains project-wide tasks.  In this case you can include the Rakefile from your Cedar target(s) to incorporate them into it, as shown below:
+
+Project structure:
+```
+YourProject/
+├── Rakefile      <-- Created by you
+├── DomainSpecs/
+│   └── Rakefile  <-- Created by Cedar
+├── UISpecs/
+│   └── Rakefile  <-- Created by Cedar
+└── YourApp
+```
+
+The top-level Rakefile ('YourProject/Rakefile') which you create might look something like this:
+```ruby
+load "UISpecs/Rakefile"
+load "DomainSpecs/Rakefile"
+
+desc "Run UISpecs and DomainSpecs tasks by default"
+task :default => [ :UISpecs, :DomainSpecs ]
+
+#... other tasks e.g. testflight build ...
+```
 
 ## Focused specs
 
