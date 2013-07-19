@@ -22,13 +22,6 @@ describe(@"Cedar", ^{
 * [[Third Party Tools]]
 
 
-## Maintainers
-* [Sam Coward](mailto:scoward@pivotallabs.com) ([idoru](http://github.com/idoru)), Pivotal Labs
-* [Andrew Kitchen](mailto:akitchen@pivotallabs.com) ([akitchen](https://github.com/akitchen)), Pivotal Labs
-* [Dmitriy Kalinin](mailto:dmitriy@pivotallabs.com) ([cppforlife](http://github.com/cppforlife)), Pivotal Labs
-* [Adam Milligan](mailto:adam.milligan@alum.dartmouth.org) ([amilligan](http://github.com/amilligan)), Author
-
-
 ## Support
 
 __Discussion:__ [Google Group](http://groups.google.com/group/cedar-discuss)<br/>
