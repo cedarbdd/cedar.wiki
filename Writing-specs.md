@@ -332,6 +332,7 @@ describe(@"An apple", ^{
 Doubles provide a way for you record the messages sent to an object so that you can verify them later.  You can also create a fake of a class or protocol and use it in place of a real object.  This makes them extremely useful in isolating your object under test.  If you want to learn how test doubles can be used a good place to start is Martin Fowler's seminal [Mocks Aren't Stubs](http://martinfowler.com/articles/mocksArentStubs.html).
 
 ```objective-c
+// spy on existing object
 spy_on(someInstance);
 
 // class fakes
@@ -343,24 +344,39 @@ id<CedarDouble> anotherFake = fake_for(someProtocol);
 id<CedarDouble> anotherNiceFake = nice_fake_for(someProtocol);
 ```
 
-You can also stub methods on doubles so that they do nothing:
+A fake responds to stubbed methods and records their invocations.  If a fake receives a message for a method that hasn't been stubbed, then it will either return `0`/`nil`/`NULL` (if the fake is nice; it will also still record the invocation) or raise an exception (if the fake is not nice).  When asked if it responds to an optional protocol method, a non-nice protocol fake returns `YES` only if the method has been stubbed.
+
+You can stub methods on doubles so that they do nothing:
 
 ```objective-c
-fake stub_method("selector").with(x);
-fake stub_method("selector").with(anything);
-fake stub_method("selector").with(x).and_with(y);
+//stubbing all calls to method:; "method:" can be used instead of @selector("method:") for brevity
+fake stub_method(@selector("method:"));
+fake stub_method("method:");
+
+//only stubbing calls with specific arguments
+fake stub_method("method:").with(x);                                     
+
+//methods with multiple arguments; both forms below are equivalent
+fake stub_method("method:withSecondArg:").with(x).and_with(y);
+fake stub_method("method:withSecondArg:").with(x, y);
+
+//matching an arbitrary argument
+fake stub_method("method:withSecondArg:").with(x, Arguments::anything);
+
+//matching an arbitrary instance of a specific class
+fake stub_method("method:withSecondArg:").with(x, Arguments::any([NSArray class]));
 ```
 Or return a canned value:
 
 ```objective-c
-fake stub_method("selector").and_return(z);
-fake stub_method("selector").with(x).and_return(z);
+fake stub_method("method:").and_return(z);
+fake stub_method("method:").with(x).and_return(z);
 ```
 
 Or execute an alternative implementation provided by your test:
 
 ```objective-c
-fake stub_method("selector").and_do(^(NSInvocation * invocation) {
+fake stub_method("method").and_do(^(NSInvocation * invocation) {
     //do something different here
 });
 ```
@@ -368,20 +384,24 @@ fake stub_method("selector").and_do(^(NSInvocation * invocation) {
 Or raise an exception:
 
 ```objective-c
-fake stub_method("selector").and_raise_exception();
-fake stub_method("selector").and_raise_exception([NSException]);
+fake stub_method("method").and_raise_exception();
+fake stub_method("method").and_raise_exception([NSException]);
 ```
 
-There are also matchers available for doubles to verify messages received:
+There is also a `have_received` matcher so you can assert that doubles have received particular messages.  For example, if you had spied upon an object `someInstance` and it had received the message `someMethod:` with `x`:
 
 ```objective-c
-someInstance should have_received(@selector(someMethod:)).with(x);
 someInstance should have_received("someMethod:").with(x);
+someInstance should_not have_received("someMethod:").with(y);
+```
 
-someInstance should have_received(@selector(someMethod:withSecondArg:)).with(x).and_with(y);
+More examples:
 
-someInstance should have_received(@selector(someMethod:)).with(Arguments::anything);
-someInstance should have_received(@selector(someMethod:)).with(Arguments::any([NSString class]));
+```objective-c
+someInstance should have_received("someMethod:withSecondArg:").with(x).and_with(y);
+
+someInstance should have_received("someMethod:").with(Arguments::anything);
+someInstance should have_received("someMethod:").with(Arguments::any([NSString class]));
 ```
 
 If you need to, you can also reset the messages captured by a double:
@@ -390,7 +410,7 @@ If you need to, you can also reset the messages captured by a double:
 [(id<CedarDouble>)spy reset_sent_messages];
 ```
 
-You can also access the list of captured messages (as NSInvocation objects):
+You can also access the list of captured messages (as an array of NSInvocation objects):
 
 ```objective-c
 NSArray *messages = [(id<CedarDouble>)spy sent_messages];
