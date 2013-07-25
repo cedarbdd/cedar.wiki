@@ -31,11 +31,11 @@ This works the same as the Quick install method, but if you're paranoid about ru
 		
 ## Installing a pre-built distribution
 
-* Download the most recent build from the [Downloads page](https://github.com/pivotal/cedar/downloads)
+* Download the most recent build from the [Releases page](https://github.com/pivotal/cedar/releases)
 * Expand the tarball into your home directory:
 
 		$ cd ~
-		$ tar -zxvf ~/Downloads/Cedar-944ce03.tar.gz
+		$ tar -zxvf ~/Downloads/Cedar-v0.9.2.tar.gz
 
 * Restart Xcode
 
