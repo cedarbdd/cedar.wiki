@@ -7,6 +7,12 @@ You can install Cedar from source or using a pre-built distribution.
 
         $ curl -L https://raw.github.com/pivotal/cedar/master/install.sh | bash
 
+### Installing development version
+
+* If you'd rather install the latest master revision of Cedar, you can instead pass the `head` option like so:
+
+        $ curl -L https://raw.github.com/pivotal/cedar/master/install.sh | bash -s head
+
 ## Manual install from source
 
 This works the same as the Quick install method, but if you're paranoid about running arbitrary scripts you can follow this procedure instead:
