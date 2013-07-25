@@ -82,3 +82,16 @@ This is caused by a C++ compiler bug in versions of Xcode prior to 4.5 when ARC 
 ```objective-c
 using namespace Cedar::Matchers;
 ```
+
+### ld: symbol(s) not found for architecture i386
+
+In some situations linker might be unable to reference symbols in the application object files (*.o) when building the Cedar Spec target. One solution is to make application symbols available via setting "Symbols Hidden by Default" to "No" in "Build Settings". Below is an example of the error that can be fixed by making symbols not hidden.
+
+```
+"_OBJC_CLASS_$_AppDelegate", referenced from:
+      objc-class-ref in ExampleSpec.o
+ld: symbol(s) not found for architecture i386
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+```
+
+Moreover, if you encounter other linker issues a good litmus test is to build your app and spec target in using Debug configuration.
