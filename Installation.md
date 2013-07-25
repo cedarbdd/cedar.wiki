@@ -4,9 +4,8 @@ You can install Cedar from source or using a pre-built distribution.
 
 * Install the Xcode command line tools package (Under the Preferences tab 'Downloads') if you haven't already done so.
 * Run the following in a terminal:
-```
-curl -L https://raw.github.com/pivotal/cedar/master/install.sh | bash
-```
+
+        $ curl -L https://raw.github.com/pivotal/cedar/master/install.sh | bash
 
 ## Manual install from source
 
