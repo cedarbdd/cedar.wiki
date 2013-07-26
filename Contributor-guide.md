@@ -17,8 +17,7 @@ In order to make changes, you need to get your development environment set up, m
 * Please use the latest release (not beta) version of Xcode and ensure you have installed the command line tools and iOS simulator 5.1
 * Fork the [cedar repository at github](http://github.com/pivotal/cedar)
 * Clone the forked repository locally
-* Open a terminal and change directory to where you cloned the repo
-* Run `rake` and make sure all tests pass
+* Run `rake` in a terminal in the directory where you cloned the repo
 
 ### Make your changes
 
@@ -32,6 +31,7 @@ In order to make changes, you need to get your development environment set up, m
 
 When you have finished making your changes and testing them, go to your forked repo on github and issue a pull request for the branch containing your changes.  Please keep in mind the following before submitting your pull request:
 
+* We favor pull requests with very small, single commits with a single purpose.  If you have many changes, they'll be more readily received as separate pull requests.
 * Please include tests.  They help us understand your intent and prevent future changes from breaking your work.  Changes without tests are usually ignored.
 * Please ensure all tests pass (via `rake`) before making a pull request.  Your contribution shouldn't break Cedar for other users.
 * Please ensure all trailing whitespace characters are removed from your changes.
