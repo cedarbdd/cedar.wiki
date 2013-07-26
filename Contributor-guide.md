@@ -22,7 +22,7 @@ In order to make changes, you need to get your development environment set up, m
 ### Make your changes
 
 * Create a branch for your changes (optional, but highly encouraged)
-* Write tests for your changes.
+* Write tests for your changes
 * Make your tests pass by implementing your changes
 * Ensure all tests still pass when you run `rake`
 * Push your changes up to your fork at github
@@ -31,7 +31,23 @@ In order to make changes, you need to get your development environment set up, m
 
 When you have finished making your changes and testing them, go to your forked repo on github and issue a pull request for the branch containing your changes.  Please keep in mind the following before submitting your pull request:
 
-* We favor pull requests with very small, single commits with a single purpose.  If you have many changes, they'll be more readily received as separate pull requests.
-* Please include tests.  They help us understand your intent and prevent future changes from breaking your work.  Changes without tests are usually ignored.
-* Please ensure all tests pass (via `rake`) before making a pull request.  Your contribution shouldn't break Cedar for other users.
+* We favor pull requests with very small, single commits with a single purpose.  If you have many changes, they'll be more readily received as separate pull requests
+* Please include tests.  They help us understand your intent and prevent future changes from breaking your work.  Changes without tests are usually ignored
+* Please ensure all tests pass (via `rake`) before making a pull request.  Your contribution shouldn't break Cedar for other users
 * Please ensure all trailing whitespace characters are removed from your changes.
+
+## Background
+
+### Directory layout
+
+#### Cedar Code
+
+* Cedar code itself resides in the `Source` directory and should be added to the `Cedar` and `Cedar-StaticLib` targets
+* Cedar code specific to testing on iOS resides in `Source/iPhone` and should *only* be added to the `Cedar-StaticLib` target
+* All headers should live in `Source/Headers`.  Public headers should be added to the `Cedar` and `Cedar-iOS` targets
+* Headers for code specific to testing on iOS resides in `Source/Headers/iPhone`.  Public headers should *only* be added to the `Cedar-iOS` target
+
+#### Tests
+
+* Tests reside in the `Spec` directory and should be added to the `Specs` and `iOSSpecs` targets
+* Tests specific to iOS reside in the `Spec/iPhone` directory and should *only* be added to the `iOSSpecs` target
