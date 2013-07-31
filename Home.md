@@ -19,7 +19,7 @@ describe(@"Cedar", ^{
 * [[Configuration]]
 * [[Contributor Guide]]
 * [[Troubleshooting]]
-* [[Third Party Tools]]
+* [[Third Party Tools & Code]]
 
 
 ## Support
