@@ -1,3 +1,9 @@
+## PivotalCoreKit & PivotalSpecHelperKit
+
+[PivotalCoreKit](https://github.com/pivotal/PivotalCoreKit) contains common code re-used on many Pivotal Labs projects.  It contains classes and categories that can help both with your application and test code.
+
+## Xcode productivity plugins
+
 These Xcode plugins help to speed up your Cedar workflow.
 
 [CedarShortcuts](https://github.com/cppforlife/CedarShortcuts)
