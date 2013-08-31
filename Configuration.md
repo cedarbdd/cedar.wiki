@@ -4,13 +4,21 @@ Cedar can be configured to output test results in different ways.  You can also 
 
 ### Running iOS tests suites in headless mode
 
-* By default, when you run an iOS test suite target, the results are displayed in a UITableView
-  in the simulator.  If you prefer to have the results output to the console instead, just add
-  the `CEDAR_HEADLESS_SPECS` to the environment of the spec suite target:
+* In older versions of cedar, when you run an iOS test suite target, the results are displayed
+  in a UITableView in the simulator by default.  If you prefer to have the results output to the
+  console instead, just add the `CEDAR_HEADLESS_SPECS` to the environment of the spec suite target:
   * Select the spec suite target
   * Edit the scheme (`Cmd-<`)
   * Select Run > Arguments
   * Add `CEDAR_HEADLESS_SPECS` to the Environment section.
+
+### Running iOS tests suites with an user interface
+
+* Add `CEDAR_GUI_SPECS` to the environment of the spec suite target:
+  * Select the spec suite target
+  * Edit the scheme (`Cmd-<`)
+  * Select Run > Arguments
+  * Add `CEDAR_GUI_SPECS` to the Environment section.
 
 ### Finding Slow-Running Tests
 
