@@ -39,6 +39,43 @@ This works the same as the Quick install method, but if you're paranoid about ru
 
 * Restart Xcode
 
+## Installing as a submodule
+
+Installing cedar as a submodule is useful if you want to stay up to date with development on master or experiment with development branches. 
+
+1. Clone cedar using the link at [Github](https://github.com/pivotal/cedar/)
+
+        $ git submodule add git://github.com/pivotal/cedar.git Externals/cedar
+
+1. Drag the cedar project into your Xcode project
+1. Add a Cedar Bundle or Test Suite as described in [[Getting Started]].
+1. Edit the settings of the Bundle/Suite target by selecting it in Xcode. 
+1. Under 'Build Phases', add Cedar-StaticLib in the 'Target Dependencies' section.
+
+    _This tells Xcode that building this library is necessary to build the target._ 
+1. Under 'Build Phases', add libCedar-StaticLib.a in the 'Link Binary With Libraries' section.
+
+    _This tells Xcode to link against the library and make its object code available._
+
+1. Under 'Build Settings', find 'Header Search Paths' and add '$SRCROOT/Externals/cedar', marking it recursive.
+
+    _This allows Xcode to find your header files._
+
+1. Under 'Build Settings', find 'Framework Search Paths' and add '$SRCROOT/Externals', marking it recursive.
+
+    _This allows Xcode to find additional frameworks._
+
+1. Edit your precompiled header file (<TargetName>-Prefix.pch), removing the Cedar-iOS framework import and replacing it with an import of SpecHelper.h
+
+        #ifdef  __OBJC__
+            #import <UIKit/UIKit.h>
+            #import <Foundation/Foundation.h>
+            //#import <Cedar-iOS/SpecHelper.h>
+            #import "SpecHelper.h"
+        #endif
+
+You can now select different branches or selectively upgrade your Cedar submodule. 
+
 # Verifying your installation
 
 * Open an existing project and add a target to it
