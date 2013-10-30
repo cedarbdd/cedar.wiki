@@ -95,3 +95,10 @@ clang: error: linker command failed with exit code 1 (use -v to see invocation)
 ```
 
 Moreover, if you encounter other linker issues a good litmus test is to build your app and spec target in using Debug configuration.
+
+
+### EXC_BAD_ACCESS
+
+If you find that your controller's views appear to be allocated and initialized, but their bounds are not set, it's possible that you cloned the cedar project from a repo and that .xcuserdata is in the .gitignore file. The result of this is that the CEDAR_HEADLESS_SPECS environment variable is lost on the spec target.
+
+To fix this, edit your schemes, select your Cedar Spec target, and add the CEDAR_HEADLESS_SPECS=1 ENV variable.
