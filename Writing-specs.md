@@ -267,7 +267,7 @@ Declaring shared examples inline with your specs is the simplest:
 ```objective-c
 SPEC_BEGIN(FooSpecs)
 
-sharedExamplesFor(@"a similarly-behaving thing", ^(NSDictionary *context) {
+sharedExamplesFor(@"a similarly-behaving thing", ^(NSDictionary *sharedContext) {
     it(@"should do something common", ^{
         //...
     });
@@ -291,7 +291,7 @@ specifically for declaring shared example groups:
 ```objective-c
 SHARED_EXAMPLE_GROUPS_BEGIN(GloballyCommon)
 
-sharedExamplesFor(@"a thing with globally common behavior", ^(NSDictionary *context) {
+sharedExamplesFor(@"a thing with globally common behavior", ^(NSDictionary *sharedContext) {
     it(@"should do something really common", ^{
         //...
     });
@@ -305,9 +305,9 @@ example group.  You can populate the context dictionary available on the SpecHel
 object, and each shared example group will receive it:
 
 ```objective-c
-sharedExamplesFor(@"a red thing", ^(NSDictionary *context) {
+sharedExamplesFor(@"a red thing", ^(NSDictionary *sharedContext) {
     it(@"should be red", ^{
-        Thing *thing = [context objectForKey:@"thing"];
+        Thing *thing = [sharedContext objectForKey:@"thing"];
         expect(thing.color).to(equal(red));
     });
 });
