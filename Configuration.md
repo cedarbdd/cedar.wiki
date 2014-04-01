@@ -130,7 +130,6 @@ namespace Cedar { namespace Matchers { namespace Comparators {
     }
 }}}
 
-#import <sstream>
 #if TARGET_OS_IPHONE
 #import <Cedar-iOS/StringifiersBase.h>
 #else
