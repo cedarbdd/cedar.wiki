@@ -1,6 +1,45 @@
-You can install Cedar from source or using a pre-built distribution.
+You can install Cedar via Cocoapods, from source or by using a pre-built distribution.
 
-## Quick install from source 
+## Installation via Cocoapods
+
+* Install Cocoapods on your system with ```gem install cocoapods```
+* Assuming you are working with a newly-created Xcode project named 'MyApp', add the following to your Podfile:
+
+```
+target :MyAppTests do
+  pod 'Cedar'
+end
+```
+(If your test suite has a different name, enter it in place of MyAppTests in the example above.
+
+* Now run ```pod install``` in a terminal in the root of your project.
+* Installation of file and target templates is still recommended, as it will simplify creation of Cedar spec files (see below)
+* After installing file and target templates, create a Cedar spec from the file templates and add the following import at the top (or add it to the pre-compiled headers for your test target). The spec should resemble the following:
+
+```
+#import <Cedar-iOS/SpecHelper.h>
+
+using namespace Cedar::Matchers;
+using namespace Cedar::Doubles;
+
+SPEC_BEGIN(MudSpec)
+
+describe(@"My name", ^{
+    __block NSString *string;
+
+    beforeEach(^{
+        string = @"My name";
+    });
+
+    it(@"should be Mud", ^{
+        string should contain(@"Mud");
+    });
+});
+
+SPEC_END
+```
+
+## Quick installation of file and target templates from source 
 
 * Install the Xcode command line tools package (Under the Preferences tab 'Downloads') if you haven't already done so.
 * Run the following in a terminal:
