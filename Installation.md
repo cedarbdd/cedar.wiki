@@ -18,7 +18,7 @@ You can install Cedar from source or using a pre-built distribution.
 This works the same as the Quick install method, but if you're paranoid about running arbitrary scripts you can follow this procedure instead:
 
 * Install the Xcode command line tools package (Under the Preferences tab 'Downloads') if you haven't already done so.
-* Clone the Cedar repository from github and initialize submodules:
+* Clone the Cedar repository from github:
 
         $ git clone https://github.com/pivotal/cedar.git && cd cedar
 
