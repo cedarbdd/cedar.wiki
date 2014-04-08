@@ -21,7 +21,6 @@ This works the same as the Quick install method, but if you're paranoid about ru
 * Clone the Cedar repository from github and initialize submodules:
 
         $ git clone https://github.com/pivotal/cedar.git && cd cedar
-        $ git submodule update --init --recursive
 
 * Build and install templates:
 
@@ -35,7 +34,7 @@ This works the same as the Quick install method, but if you're paranoid about ru
 * Expand the tarball into your home directory:
 
 		$ cd ~
-		$ tar -zxvf ~/Downloads/Cedar-v0.9.2.tar.gz
+		$ tar -zxvf ~/Downloads/Cedar-v0.9.6.tar.gz
 
 * Restart Xcode
 
