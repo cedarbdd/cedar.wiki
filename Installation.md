@@ -10,16 +10,19 @@ target :MyAppTests do
   pod 'Cedar'
 end
 ```
-(If your test suite has a different name, enter it in place of MyAppTests in the example above.
+If your test suite has a different name, enter it in place of MyAppTests in the example above.  You may also want to use the podspec from Cedar's git repo, as the CocoaPods/Specs repo may not be up to date.
+```
+target :MyAppTests do
+  pod 'Cedar', :git => 'https://github.com/pivotal/cedar.git'
+end
+```
+Now run ```pod install``` in a terminal in the root of your project.
 
-* Now run ```pod install``` in a terminal in the root of your project.
-* If you don't have a spec file in your codebase which ```#import```s Cedar, you will encounter a linker error. Fear not - simply create a spec file that imports Cedar and everything will be fine.
+Installation of file and target templates is recommended, as it will simplify creation of Cedar spec files (see below).  After creating a Cedar spec from the file templates, add the following import at the top (or add it to the pre-compiled headers for your test target):
 ```
 #import <Cedar-iOS/SpecHelper.h>
 ```
-* Installation of file and target templates is still recommended, as it will simplify creation of Cedar spec files (see below)
-* After installing file and target templates, create a Cedar spec from the file templates and add the following import at the top (or add it to the pre-compiled headers for your test target). The spec should resemble the following:
-
+If creating files by hand, they should be Objective-C++ (with a .mm extension). The file should resemble the following:
 ```
 #import <Cedar-iOS/SpecHelper.h>
 
@@ -67,7 +70,7 @@ This works the same as the Quick install method, but if you're paranoid about ru
 
 * Build and install templates:
 
-		$ ./installCodeSnippetsAndTemplates
+	$ ./installCodeSnippetsAndTemplates # or rake install
 
 * Restart Xcode
 		
