@@ -13,6 +13,10 @@ end
 (If your test suite has a different name, enter it in place of MyAppTests in the example above.
 
 * Now run ```pod install``` in a terminal in the root of your project.
+* If you don't have a spec file in your codebase which ```#import```s Cedar, you will encounter a linker error. Fear not - simply create a spec file that imports Cedar and everything will be fine.
+```
+#import <Cedar-iOS/SpecHelper.h>
+```
 * Installation of file and target templates is still recommended, as it will simplify creation of Cedar spec files (see below)
 * After installing file and target templates, create a Cedar spec from the file templates and add the following import at the top (or add it to the pre-compiled headers for your test target). The spec should resemble the following:
 
