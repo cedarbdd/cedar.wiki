@@ -2,7 +2,8 @@ You can install Cedar via Cocoapods, from source or by using a pre-built distrib
 
 ## Installation via Cocoapods
 
-* Install Cocoapods on your system with ```gem install cocoapods```
+* If Cocoapods is not already installed on your system then ```gem install cocoapods``` in a terminal
+* Run ```pod init``` in the root of your project if you don't already have a Podfile in your project
 * Assuming you are working with a newly-created Xcode project named 'MyApp', add the following to your Podfile:
 
 ```
