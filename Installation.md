@@ -71,7 +71,7 @@ This works the same as the Quick install method, but if you're paranoid about ru
 
 * Build and install templates:
 
-	$ ./installCodeSnippetsAndTemplates # or rake install
+        $ ./installCodeSnippetsAndTemplates # or rake install
 
 * Restart Xcode
 		
