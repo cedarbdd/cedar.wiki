@@ -23,6 +23,10 @@ Installation of file and target templates is recommended, as it will simplify cr
 ```
 #import <Cedar-iOS/SpecHelper.h>
 ```
+If you are just trying to use Cedar Doubles in your project without using the file and target templates, then you may need to use this import instead:   
+```
+#import <Cedar/CDRSpecHelper.h>
+```
 If creating files by hand, they should be Objective-C++ (with a .mm extension). The file should resemble the following:
 ```
 #import <Cedar-iOS/SpecHelper.h>
