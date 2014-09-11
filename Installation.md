@@ -107,7 +107,7 @@ Installing cedar as a submodule is useful if you want to stay up to date with de
 
     _This tells Xcode to link against the library and make its object code available._
 
-1. Under 'Build Settings', find 'Header Search Paths' and add '$(SRCROOT)/Externals/cedar/source/headers', marking it recursive.
+1. Under 'Build Settings', find 'Header Search Paths' and add ```$(SRCROOT)/Externals/cedar/source/headers```, marking it as recursive.
 
     _This allows Xcode to find your header files._
 
