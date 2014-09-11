@@ -107,13 +107,9 @@ Installing cedar as a submodule is useful if you want to stay up to date with de
 
     _This tells Xcode to link against the library and make its object code available._
 
-1. Under 'Build Settings', find 'Header Search Paths' and add '$SRCROOT/Externals/cedar', marking it recursive.
+1. Under 'Build Settings', find 'Header Search Paths' and add '$(SRCROOT)/Externals/cedar/source/headers', marking it recursive.
 
     _This allows Xcode to find your header files._
-
-1. Under 'Build Settings', find 'Framework Search Paths' and add '$SRCROOT/Externals', marking it recursive.
-
-    _This allows Xcode to find additional frameworks._
 
 1. Edit your precompiled header file (<TargetName>-Prefix.pch), removing the Cedar-iOS framework import and replacing it with an import of SpecHelper.h
 
