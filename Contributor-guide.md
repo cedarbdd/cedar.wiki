@@ -15,6 +15,7 @@ In order to make changes, you need to get your development environment set up, m
 ### Development environment setup
 
 * Please use the latest release (not beta) version of Xcode and ensure you have installed the command line tools and iOS simulator 5.1
+* Install `ios-sim` from npm or [github](https://github.com/phonegap/ios-sim)
 * Fork the [cedar repository at github](http://github.com/pivotal/cedar)
 * Clone the forked repository locally
 * Run `rake` in a terminal in the directory where you cloned the repo to ensure all tests pass before you begin
