@@ -52,3 +52,21 @@ When you have finished making your changes and testing them, go to your forked r
 
 * Tests reside in the `Spec` directory and should be added to the `Specs` and `iOSSpecs` targets
 * Tests specific to iOS reside in the `Spec/iPhone` directory and should *only* be added to the `iOSSpecs` target
+
+
+## History
+
+Cedar is a long running project. Together with Apple's recent advancements to the development tools, some design decisions existed before Apple's tooling was significantly improved for testing. A perfect example of this are Spec Suites and Test Bundles.
+
+In earlier versions of Xcode, Test Bundles lacked a lot of features that drove the need for Spec Suites:
+
+- Test Bundles couldn't test iOS apps
+- Test Bundles couldn't be debugged
+- Test Bundles couldn't run focused tests easily
+- Test Bundles couldn't run on the command line as easily
+- Test Bundles didn't work for Frameworks or Static Libraries
+
+With more recent changes (Xcode 5 + 6), Test Bundles became more first class and resolved most of the problems above. But there are still other issues currently which Spec Suites are still useful.
+
+- It is difficult to run a Test Bundle under instruments
+- Test Bundles get injected **after** your application starts, so you must be cognizant of production-code execution before the tests starts
