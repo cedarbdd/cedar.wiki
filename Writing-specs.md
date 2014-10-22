@@ -233,21 +233,13 @@ expect(...) <= 10;
 ^{ ... } should raise_exception([NSInternalInconsistencyException class]);
 ```
 
-These matchers use C++ templates for type deduction, which requires that your spec files be Objective-C++ and use the Cedar::Matchers namespace.  If you're migrating from an older version of Cedar, you should:
-
-* Change the file extension for each of your spec files from .m to .mm (this will tell the
-  compiler that the file contains C++ code).
-* Add the following line to the top of your spec files, after the file includes:
+These matchers use C++ templates for type deduction, which requires that your spec files be Objective-C++ and use the Cedar::Matchers namespace.
 
 ```objective-c
 using namespace Cedar::Matchers;
 ```
 
 You can also add your own matchers without modifying the Cedar library.  Check the [[Configuration]] page for details.
-
-These matchers will break Apple's GCC compiler, and versions 2.0 and older of the LLVM compiler
-(this translates to any compiler shipped with a version of Xcode before 4.1).  Fortunately,
-LLVM 2.1 fixes the issues.
 
 Note: If you decide to use another matcher library that uses `expect(...)` to
 build its expectations (e.g. [Expecta](http://github.com/petejkim/expecta)) you
@@ -340,8 +332,8 @@ id<CedarDouble> fake = fake_for(someClass);
 id<CedarDouble> niceFake = nice_fake_for(someClass);
 
 // protocol fakes
-id<CedarDouble> anotherFake = fake_for(someProtocol);
-id<CedarDouble> anotherNiceFake = nice_fake_for(someProtocol);
+id<CedarDouble> anotherFake = fake_for(@protocol(someProtocol));
+id<CedarDouble> anotherNiceFake = nice_fake_for(@protocol(someProtocol));
 ```
 
 A fake responds to stubbed methods and records their invocations.  If a fake receives a message for a method that hasn't been stubbed, then it will either return `0`/`nil`/`NULL` (if the fake is nice; it will also still record the invocation) or raise an exception (if the fake is not nice).  When asked if it responds to an optional protocol method, a non-nice protocol fake returns `YES` only if the method has been stubbed.
