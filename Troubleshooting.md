@@ -102,3 +102,12 @@ Moreover, if you encounter other linker issues a good litmus test is to build yo
 If you find that your controller's views appear to be allocated and initialized, but their bounds are not set, it's possible that you cloned the cedar project from a repo and that .xcuserdata is in the .gitignore file. The result of this is that the CEDAR_HEADLESS_SPECS environment variable is lost on the spec target.
 
 To fix this, edit your schemes, select your Cedar Spec target, and add the CEDAR_HEADLESS_SPECS=1 ENV variable.
+
+
+### be_instance_of fails even though the class appears to be the same
+
+When using test bundles, if you inadvertently add your production code classes to your Specs test bundle target as well as to your main target, you may see confusing failures that look like:
+
+`Expected <<Foo: 0x7fa522ccf350> (Foo)> to be an instance of class <Foo>.`
+
+This can occur because there are actually two copies of class `Foo` loaded into the runtime, which are not equal to each other. The solution is to ensure that the classes you are testing are only added to your main target.
