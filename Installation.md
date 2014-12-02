@@ -89,7 +89,7 @@ This works the same as the Quick install method, but if you're paranoid about ru
 
 * Restart Xcode
 
-## Installing as a submodule
+## Installing a cross project dependency as a submodule
 
 Installing cedar as a submodule is useful if you want to stay up to date with development on master or experiment with development branches. 
 
