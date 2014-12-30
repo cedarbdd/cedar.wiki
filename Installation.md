@@ -21,15 +21,12 @@ Now run ```pod install``` in a terminal in the root of your project.
 
 Installation of file and target templates is recommended, as it will simplify creation of Cedar spec files (see below).  After creating a Cedar spec from the file templates, add the following import at the top (or add it to the pre-compiled headers for your test target):
 ```
-#import <Cedar-iOS/SpecHelper.h>
+#import <Cedar/Cedar.h>
 ```
-If you are just trying to use Cedar Doubles in your project without using the file and target templates, then you may need to use this import instead:   
-```
-#import <Cedar/CDRSpecHelper.h>
-```
+
 If creating files by hand, they should be Objective-C++ (with a .mm extension). The file should resemble the following:
 ```
-#import <Cedar-iOS/SpecHelper.h>
+#import <Cedar/Cedar.h>
 
 using namespace Cedar::Matchers;
 using namespace Cedar::Doubles;
