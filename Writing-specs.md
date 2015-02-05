@@ -336,6 +336,8 @@ id<CedarDouble> anotherFake = fake_for(@protocol(someProtocol));
 id<CedarDouble> anotherNiceFake = nice_fake_for(@protocol(someProtocol));
 ```
 
+A spied upon object behaves just like it normally would, until you stub methods on it. In other words, if a spy receives a message for a method that hasn't been stubbed, it will call the real method. This is similar to the functionality OCMock offers with partial mocks.
+
 A fake responds to stubbed methods and records their invocations.  If a fake receives a message for a method that hasn't been stubbed, then it will either return `0`/`nil`/`NULL` (if the fake is nice; it will also still record the invocation) or raise an exception (if the fake is not nice).  When asked if it responds to an optional protocol method, a non-nice protocol fake returns `YES` only if the method has been stubbed.
 
 You can stub methods on doubles so that they do nothing:
