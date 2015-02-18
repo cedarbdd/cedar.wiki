@@ -1,5 +1,8 @@
 This page lists common issues you may encounter and how to resolve them.
 
+### You must link against either XCTest or SenTestingKit frameworks.
+This happens on Xcode 6 if you only have Cedar specs in your test bundle because the XCTest framework is not explicitly linked unless there are XCTest classes. You can work around this problem in the meantime by editing the build settings for your test bundle. Search for 'Other Linker Flags' and add `-framework XCTest` to the list. Don't worry if it splits over multiple lines.
+
 ### &lt;tr1/memory&gt; file not found
 This happens on new Xcode 4.5 projects where the defaults now use C++11.  Cedar will eventually switch over once we phase out support for iOS 4.x (which does not ship with the C++11 standard library).
 
