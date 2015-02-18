@@ -13,3 +13,7 @@ Adds several shortcut keys for running focused specs and easily navigating betwe
 [BetterConsole](https://github.com/cppforlife/BetterConsole)
 
 Detects file location references (e.g. /Users/Zaphod/MyClass.m:7) in turns them into clickable links.
+
+[Thrust](https://github.com/pivotal/thrust)
+
+Thrust is a small project that contains some useful rake tasks to run Cedar specs and build iOS app archives for deployment.
