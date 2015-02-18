@@ -1,30 +1,33 @@
-You can install Cedar via Cocoapods, from source or by using a pre-built distribution.
+# Available installation methods
+You can add Cedar to your project using Cocoapods (recommended) or as a cross-project submodule dependency using git.
 
-## Installation via Cocoapods
+## Cocoapods method
+[CocoaPods](http://cocoapods.org) is a dependency manager for Objective-C, which automates and simplifies the process of using 3rd-party libraries in your projects.
 
-* If Cocoapods is not already installed on your system then ```gem install cocoapods```
-* Run ```pod init``` in the root of your project if it doesn't already have a Podfile
-* Assuming you are working with a newly-created Xcode project named 'MyApp', add the following to your Podfile:
+Using CocoaPods is the easiest way to install and get started with Cedar. It'll allow you to add Cedar to an existing test bundle in your project and start writing specs immediately.
+
+* If Cocoapods is not already installed on your system then `gem install cocoapods`
+* Run `pod init` in the root of your project if it doesn't already have a Podfile
+* Assuming you are working with a newly-created Xcode project named 'MyApp', add the Cedar pod as a dependecy of it's tests in the Podfile like so:
 
 ```
-target :MyAppTests do
+target 'MyAppTests' do
   pod 'Cedar'
 end
 ```
-If your test suite has a different name, enter it in place of MyAppTests in the example above.  You may also want to use the podspec from Cedar's git repo, as the CocoaPods/Specs repo may not be up to date.
+
+If your test bundle target has a different name, enter it in place of MyAppTests in the example above.  You may also want to use the podspec from Cedar's git repo, as the CocoaPods/Specs repo may not be up to date.
+
 ```
-target :MyAppTests do
-  pod 'Cedar', :git => 'https://github.com/pivotal/cedar.git'
+target 'MyAppTests' do
+  pod 'Cedar', git: 'https://github.com/pivotal/cedar.git'
 end
 ```
-Now run ```pod install``` in a terminal in the root of your project.
 
-Installation of file and target templates is recommended, as it will simplify creation of Cedar spec files (see below).  After creating a Cedar spec from the file templates, add the following import at the top (or add it to the pre-compiled headers for your test target):
-```
-#import <Cedar/Cedar.h>
-```
+Now run `pod install` in a terminal in the root of your project.
 
-If creating files by hand, they should be Objective-C++ (with a .mm extension). The file should resemble the following:
+If you haven't already, close the project in Xcode and re-open the workspace created (and required) by CocoaPods. You should now be able to create Cedar specs in your test bundle, and they should run when you run your tests. They must be Objective-C++ (with a .mm extension) to use all of Cedar's features. Here's an example for `MudSpec.mm`:
+
 ```
 #import <Cedar/Cedar.h>
 
@@ -48,24 +51,60 @@ describe(@"My name", ^{
 SPEC_END
 ```
 
-## Quick installation of file and target templates from source 
+[Installation of file templates](#installing-templates-and-snippets) is recommended, as it will simplify creation of Cedar spec files. Check out [[Getting Started]] for next steps on using Cedar.
+
+## Cross-project submodule dependency method
+
+Installing cedar as a git submodule is useful if you want access to it's git history (if you are working on a contribution, for example). Unless you need this, we recommend using the CocoaPods approach.
+
+1. Add cedar as a submodule to your project
+
+        $ git submodule add git://github.com/pivotal/cedar.git Externals/cedar
+
+1. Add the `Cedar.xcodeproj` project in the `Externals/Cedar` directory to your Xcode project.
+1. If you don't already have a tests target for your app, add one (Cocoa Touch Testing Bundle for iOS, Cocoa Testing Bundle for OS X).
+1. Edit the settings of the bundle target by selecting it in Xcode. 
+1. Under 'Build Settings', find 'Other Linker Flags' and add `-all_load` and `-ObjC`
+1. For iOS:
+	1. Under 'Build Phases', add Cedar-StaticLib in the 'Target Dependencies' section.
+
+    	_This tells Xcode that building this library is necessary to build the target._ 
+	1. Under 'Build Phases', add libCedar-StaticLib.a in the 'Link Binary With Libraries' section.
+
+		_This tells Xcode to link against the library and make its object code available._
+	1. Under 'Build Phases', add UIKit.framework in the 'Link Binary With Libraries' section if it isn't present.
+	
+	    _This tells Xcode to link against UIKit so that Cedar can extend it._
+	1. Under 'Build Settings', find 'Header Search Paths' and add `$(SRCROOT)/Externals/cedar/source/headers`, marking it as recursive.
+
+    	_This allows Xcode to find your header files since they aren't packaged with a static library. You should `#import` Cedar with `"Cedar.h"` instead of `<Cedar/Cedar.h>`._
+1. For OS X:
+	1. Under 'Build Phases', add Cedar in the 'Target Dependencies' section.
+
+		_This tells Xcode that building this framework is necessary to build the target._ 
+	1. Under 'Build Phases', add Cedar.framework in the 'Link Binary With Libraries' section.
+
+		_This tells Xcode to link against the framework and make its object code available._
+	
+You can now select different branches or selectively upgrade your Cedar submodule. Check out [[Getting Started]] to start using Cedar right now.
+
+### Installing templates and snippets
+
+Installation of file templates and snippets is recommended, as it will simplify creation of Cedar spec files. The [[Getting Started]] page has a list of them and what they do. Here's how to install the latest released version of these into Xcode:
 
 * Install the Xcode command line tools package (Under the Preferences tab 'Downloads') if you haven't already done so.
 * Run the following in a terminal:
 
         $ curl -L https://raw.github.com/pivotal/cedar/master/install.sh | bash
 
-### Installing development version
-
-* If you'd rather install the latest master revision of Cedar, you can instead pass the `head` option like so:
+If you want the latest development versions of these templates, you can install these with this command instead:
 
         $ curl -L https://raw.github.com/pivotal/cedar/master/install.sh | bash -s head
 
-## Manual install from source
+### Installing without running arbitrary scripts
 
-This works the same as the Quick install method, but if you're paranoid about running arbitrary scripts you can follow this procedure instead:
+If you're paranoid about running arbitrary scripts you can follow this procedure instead:
 
-* Install the Xcode command line tools package (Under the Preferences tab 'Downloads') if you haven't already done so.
 * Clone the Cedar repository from github:
 
         $ git clone https://github.com/pivotal/cedar.git && cd cedar
@@ -75,52 +114,7 @@ This works the same as the Quick install method, but if you're paranoid about ru
         $ ./installCodeSnippetsAndTemplates # or rake install
 
 * Restart Xcode
-		
-## Installing a pre-built distribution
 
-* Download the most recent build from the [Releases page](https://github.com/pivotal/cedar/releases)
-* Expand the tarball into your home directory:
+## Dependency on XCTest / SenTestingKit
 
-		$ cd ~
-		$ tar -zxvf ~/Downloads/Cedar-v0.9.6.tar.gz
-
-* Restart Xcode
-
-## Installing a cross project dependency as a submodule
-
-Installing cedar as a submodule is useful if you want to stay up to date with development on master or experiment with development branches. 
-
-1. Clone cedar using the link at [Github](https://github.com/pivotal/cedar/)
-
-        $ git submodule add git://github.com/pivotal/cedar.git Externals/cedar
-
-1. Drag the cedar project into your Xcode project
-1. Add a Cedar Bundle or Test Suite as described in [[Getting Started]].
-1. Edit the settings of the Bundle/Suite target by selecting it in Xcode. 
-1. Under 'Build Phases', add Cedar-StaticLib in the 'Target Dependencies' section.
-
-    _This tells Xcode that building this library is necessary to build the target._ 
-1. Under 'Build Phases', add libCedar-StaticLib.a in the 'Link Binary With Libraries' section.
-
-    _This tells Xcode to link against the library and make its object code available._
-
-1. Under 'Build Settings', find 'Header Search Paths' and add ```$(SRCROOT)/Externals/cedar/source/headers```, marking it as recursive.
-
-    _This allows Xcode to find your header files._
-
-1. Edit your precompiled header file (<TargetName>-Prefix.pch), removing the Cedar-iOS framework import and replacing it with an import of SpecHelper.h
-
-        #ifdef  __OBJC__
-            #import <UIKit/UIKit.h>
-            #import <Foundation/Foundation.h>
-            //#import <Cedar-iOS/SpecHelper.h>
-            #import "SpecHelper.h"
-        #endif
-
-You can now select different branches or selectively upgrade your Cedar submodule. 
-
-# Verifying your installation
-
-* Open an existing project and add a target to it
-* You should see a category for Cedar under each of the iOS and OS X sections.
-* Check out [[Getting Started]] to start using Cedar right now.
+In the usages described above, Cedar extends Xcode's built-in test frameworks (XCTest [Xcode 5+] and SenTestingKit). Depending on your needs, you may want to run Cedar standalone, without relying on these frameworks. Check out [[Standalone Setup]] for more details.
