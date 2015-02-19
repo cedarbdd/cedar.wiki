@@ -37,10 +37,15 @@ All of the above constructs are described in [[Writing Specs]].
 
 ## Command line automation
 
-You can run your specs on the command line with Xcode's command line tool, `xcodebuild`.  This is the same as if you were running XCTest/OCUnit tests.  Here's an example showing how you can run specs against an iPhone 5s simulator running iOS 8.1:
+You can run your specs on the command line with Xcode's command line tool, `xcodebuild`.  This is the same as if you were running XCTest/OCUnit tests.  Here's an example showing how you can run iOS specs against an iPhone 5s simulator running iOS 8.1:
 
 ```
 xcodebuild -workspace MyApp.xcworkspace -scheme MyApp -destination platform='iOS Simulator',OS=8.1,name='iPhone 5s' clean test
+```
+
+And here's another example demonstrating how you can run OS X specs:
+```
+xcodebuild -workspace MyApp.xcworkspace -scheme MyApp clean test
 ```
 
 For more details usage information, see the `xcodebuild` man page.
