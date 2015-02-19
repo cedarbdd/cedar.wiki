@@ -40,3 +40,36 @@ Because the tests themselves are a separate application, you also need to add an
 1. Add code from your application that you want test to your Spec App.
 1. Add Cedar specs to your Spec App.
 1. Select your Spec App target and run it with <kbd>⌘</kbd> + <kbd>R</kbd> to execute your tests.
+
+## Running specs from the command line
+
+Running standalone specs from the command line is useful when you want to run your tests as part of a pre-checkin script, or in a continuous integration environment.  You'll have to first build your spec app and then run it.
+
+* For iOS:
+    1. Build your spec app with Xcode's `xcodebuild` command line utility. For example, if your app has a workspace named `MyApp` and a spec app named `Specs` and you would like to run it on the iPhone 6 simulator running iOS 8.1, you'd build it like so:
+
+		```
+		xcodebuild -workspace MyApp.workspace -scheme Specs -destination platform='iOS Simulator',OS=8.1,name='iPhone 6' clean build install
+		```
+		
+		_By default, this builds your spec app into `/tmp/MyApp.dst/Applications/Specs.app`.  `xcodebuild` has a vast array of options, see its man page for more details._
+		
+	1. Launch your app using [`ios-sim`](https://github.com/phonegap/ios-sim) 3.1.1 or later (or similar tool of your choosing). For example, to launch the app we just built on the iPhone 5s simulator with iOS 8:
+	
+		```
+		ios-sim launch /tmp/MyApp.dst/Applications/Specs.app --devicetypeid 'com.apple.CoreSimulator.SimDeviceType.iPhone-5s, 8.1'
+		```
+		
+* For OS X:
+    1. Build your spec app with Xcode's `xcodebuild` command line utility. For example, if your app has a workspace named `MyApp` and a spec app named `Specs`, you'd build it like so:
+
+		```
+		xcodebuild -workspace MyApp.workspace -scheme Specs clean build install
+		```
+		
+		_By default, this builds your spec app into `/tmp/MyApp.dst/usr/local/bin/Specs`. See the `xcodebuild` man page for more options you can use here._
+		
+	1. Run your app from an OS X shell. To run the spec app in our example, this would be:
+		```
+		/tmp/MyApp.dst/usr/local/bin/Specs
+		```
