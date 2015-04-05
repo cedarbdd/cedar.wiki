@@ -1,4 +1,5 @@
 Standalone setup runs Cedar without any underlying test framework (SenTestingKit or XCTest). In this scenario, rather than having bundles of tests which are executed against your application, you create a standalone application which runs your tests. This has two main advantages: 
+
 1. Your real application is never run under test, which avoids problems where the execution of real application affects the outcome of the tests.
 1. Cedar reports more clearly when tests are skipped or pending.
 
