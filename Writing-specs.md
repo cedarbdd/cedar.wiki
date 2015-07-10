@@ -412,6 +412,12 @@ You can also access the list of captured messages (as an array of NSInvocation o
 NSArray *messages = [(id<CedarDouble>)spy sent_messages];
 ```
 
+Or similarly access the list of captured messages filtered by selector name:
+
+```objective-c
+NSArray *someMethodMessages = [(id<CedarDouble>)spy sent_messages_with_selector:@selector(someMethod:)];
+```
+
 ## Pending specs
 
 If you'd like to specify but not implement an example you can do so like this:
