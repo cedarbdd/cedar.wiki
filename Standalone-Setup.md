@@ -7,7 +7,7 @@ Because the tests themselves are a separate application, you also need to add an
 
 ## Getting set up
 * For iOS:
-	1. Start by creating a new single view application to host your tests, we'll call this your Spec App.
+	1. Start by creating a new target of type `Single View Application` to host your tests, we'll call this your Spec App.
 	1. Add cedar as a dependency to this application, similar to how it is added to a test bundle on the [[Installation]] page.
 	1. Remove the `AppDelegate`, `ViewController`, `Main.storyboard` files.
 	1. Edit the target settings for 'Spec App':
@@ -15,11 +15,11 @@ Because the tests themselves are a separate application, you also need to add an
 	1. Edit the `main.m` file in your Spec App, and change it to the following:
 	    ```objective-c
 		#import <UIKit/UIKit.h>
-		#import <Cedar/Cedar.h>
+		#import <Cedar/Cedar-iOS.h>
 
 		int main(int argc, char * argv[]) {
 		    @autoreleasepool {
-		        return UIApplicationMain(argc, argv, nil, @"CedarApplicationDelegate");
+		        return UIApplicationMain(argc, argv, nil, NSStringFromClass([CedarApplicationDelegate class]);
 		    }
 		}
 		```
