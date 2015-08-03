@@ -19,7 +19,7 @@ Because the tests themselves are a separate application, you also need to add an
 
 		int main(int argc, char * argv[]) {
 		    @autoreleasepool {
-		        return UIApplicationMain(argc, argv, nil, NSStringFromClass([CedarApplicationDelegate class]);
+		        return UIApplicationMain(argc, argv, nil, NSStringFromClass([CedarApplicationDelegate class]));
 		    }
 		}
 		```
