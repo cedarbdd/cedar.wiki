@@ -75,7 +75,7 @@ Installing cedar as a git submodule is useful if you want access to it's git his
 	1. Under 'Build Phases', add UIKit.framework in the 'Link Binary With Libraries' section if it isn't present.
 	
 	    _This tells Xcode to link against UIKit so that Cedar can extend it._
-	1. Under 'Build Settings', find 'Header Search Paths' and add `$(SRCROOT)/Externals/cedar/source/headers`, marking it as recursive.
+	1. Under 'Build Settings', find 'Header Search Paths' and add `$(SRCROOT)/Externals/cedar/source/headers`, marking it as recursive. If you used Xcode to initialize a git repo when creating the project, the SRCROOT macro will expand to a different location. In that case, use the following instead `$(SRCROOT)/../Externals/cedar/source/headers`.
 
     	_This allows Xcode to find your header files since they aren't packaged with a static library. You should `#import` Cedar with `"Cedar.h"` instead of `<Cedar/Cedar.h>`._
 1. For OS X:
