@@ -1,12 +1,12 @@
 # Available installation methods
-You can add Cedar to your project using Cocoapods (recommended) or as a cross-project submodule dependency using git.
+You can add Cedar to your project using CocoaPods (recommended) or as a cross-project submodule dependency using git.
 
-## Cocoapods method
-[CocoaPods](http://cocoapods.org) is a dependency manager for Objective-C, which automates and simplifies the process of using 3rd-party libraries in your projects.
+## CocoaPods method
+[CocoaPods](http://cocoapods.org) is a dependency manager for Swift and Objective-C Cocoa projects, which automates and simplifies the process of using 3rd-party libraries in your projects.
 
 Using CocoaPods is the easiest way to install and get started with Cedar. It'll allow you to add Cedar to an existing test bundle in your project and start writing specs immediately.
 
-* If Cocoapods is not already installed on your system then `gem install cocoapods`
+* If CocoaPods is not already installed on your system then `gem install cocoapods`
 * Run `pod init` in the root of your project if it doesn't already have a Podfile
 * Assuming you are working with a newly-created Xcode project named 'MyApp', add the Cedar pod as a dependecy of it's tests in the Podfile like so:
 
@@ -89,7 +89,7 @@ Installing cedar as a git submodule is useful if you want access to it's git his
 You can now select different branches or selectively upgrade your Cedar submodule. Check out [[Getting Started]] to start using Cedar right now.
 
 ## Always do this after adding the dependency:
-Once Cedar is installed (with cocoapods or gitsubmodules) you will need to rename the main.m file in the specs group support files to main.mm, and change the implementation of the method to return the value of the spec, as follows:
+Once Cedar is installed (with CocoaPods or gitsubmodules) you will need to rename the main.m file in the specs group support files to main.mm, and change the implementation of the method to return the value of the spec, as follows:
 
 ```
 int main(int argc, char * argv[]) {
