@@ -4,11 +4,12 @@ Writing specs is very similar to writing OCUnit tests, except that the language 
 
 1. Create a new file in your spec target.
 2. Select the "Cedar Spec" template appropriate for the platform your tests will run on.
-3. Enter the name of the class that you are writing the spec for.
+3. Select the language you prefer, Swift or Objective-C. If you don't see this you might want to re-install cedar file templates.
+4. Enter the name of the class that you are writing the spec for.
 
 ## Structuring your specs
 
-Your newly created spec should look a little like this:
+Your newly created spec should look a little like this in Objective-C:
 
 ```objective-c
 #import "NumberSequencer.h"
@@ -29,9 +30,27 @@ describe(@"NumberSequencer", ^{
 SPEC_END
 ```
 
+Swift looks a little bit different. Since Swift deals with modules rather than individual files as dependencies it requires a `@testable import` of the module containing the code you want to test (typically, it's your app):
+
+```swift
+import Cedar
+import Nimble //Cedar matchers use C++ so you'll need to use a different matcher library for Swift
+@testable import MyApp
+
+class NumberSequencerSpec: CDRSpec {
+    override func declareBehaviors() {
+        var sequencer: NumberSequencer!
+
+        beforeEach {
+
+        }
+    }
+}
+```
+
 ### Adding tests (Examples)
 
-You can add a single test (we call these examples) by placing an `it` block within the `describe` block:
+You can add a single test (we call these examples) within an `it` block. Put this within the `describe` block in Objective-C:
 
 ```objective-c
 describe(@"NumberSequencer", ^{
@@ -44,9 +63,26 @@ describe(@"NumberSequencer", ^{
 });
 ```
 
+Or within the body of `declareBehaviors` for examples at the top-level of a Swift spec:
+
+```swift
+class NumberSequencerSpec: CDRSpec {
+    override func declareBehaviors() {
+        var sequencer: NumberSequencer!
+
+        it("nextAfter: returns the next integer greater than the argument") {
+            sequencer = NumberSequencer()
+            expect(sequencer.nextAfter(2)).to(equal(3))
+        }
+    }
+}
+```
+
 ### Extracting common setup - beforeEach
 
-If you have setup which is common to many tests, put this in a `beforeEach` block to save duplication and reduce individual tests to their salient details.  `beforeEach` blocks run before each test.
+If you have setup which is common to many tests, put this in a `beforeEach` block to save duplication and clearly separate the scenario from the expected behavior.  `beforeEach` blocks run before each test.
+
+Objective-C:
 
 ```objective-c
 describe(@"NumberSequencer", ^{
@@ -66,6 +102,28 @@ describe(@"NumberSequencer", ^{
 });
 ```
 
+Swift:
+
+```swift
+class NumberSequencerSpec: CDRSpec {
+    override func declareBehaviors() {
+        var sequencer: NumberSequencer!
+
+        beforeEach {
+            sequencer = NumberSequencer()
+        }
+
+        it("nextAfter: returns the next integer greater than the argument") {
+            expect(sequencer.nextAfter(2)).to(equal(3))
+        }
+
+        it("previousBefore: returns the largest integer less than the argument") {
+            expect(sequencer.previousBefore(2)).to(equal(1))
+        }
+    }
+}
+```
+
 ### Extracting common setup - subjectAction blocks
 
 Generally you want each top-level describe block to describe a single method or
@@ -74,7 +132,7 @@ levels of nesting after various amounts of setup.  In this case you can use a
 `subjectAction` block to simplify your specs.  A `subjectAction` block differs from
 a `beforeEach` block because you may have only one for any given example group
 (if multiple levels define a `subjectAction` block Cedar will throw an exception),
-and it will run after all `beforeEach` blocks for a given example.  For example:
+and it will run after all `beforeEach` blocks for a given example.  For example, in Objective-C:
 
 ```objective-c
 describe(@"thing", ^{
@@ -94,13 +152,40 @@ describe(@"thing", ^{
 });
 ```
 
+Swift:
+
+```swift
+class ThingSpec: CDRSpec {
+    override func declareBehaviors() {
+        var parameter: Bool!
+        var object: Thing!
+
+        beforeEach { object = Thing() }
+        subjectAction { object.doThingWithParameter(parameter) }
+        
+        describe("when the parameter is true") {
+            beforeEach { parameter = true }
+            
+            it("does something") { /* ... */ }
+        }
+        
+        describe("when the parameter is false") {
+            beforeEach { parameter = false }
+            
+            it("does something different") { /* ... */ }
+        }
+    }
+}
+```
 
 In this case the parameter will be set to YES *before* the `subjectAction` runs.
 
 
 ### Isolating behaviors in different scenarios
 
-If your class behaves differently in different contexts, you can nest `describe` blocks with different `beforeEach` blocks.  You can also use `context` blocks, which is an alias for `describe` which often conveys intent more clearly:
+If your class behaves differently in different contexts, you can nest `describe` blocks with different `beforeEach` blocks.  You can also use `context` blocks, which is an alias for `describe`, however the wording can often conveys intent more clearly when used thoughtfully with the domain you're specifying behaviors in.
+
+Objective-C nesting example:
 
 ```objective-c
 describe(@"NumberSequencer", ^{
@@ -136,6 +221,39 @@ describe(@"NumberSequencer", ^{
 });
 ```
 
+Swift nesting example:
+
+```swift
+class NumberSequencerSpec: CDRSpec {
+    override func declareBehaviors() {
+        var myNumberSequencer: NumberSequencer!
+        
+        describe("when created with the default constructor") {
+            beforeEach { myNumberSequencer = NumberSequencer() }
+            
+            it("nextAfter: returns the smallest integer greater than the argument") {
+                expect(myNumberSequencer.nextAfter(2)).to(equal(3))
+            }
+            
+            it("previousBefore: returns the largest integer less than the argument") {
+                expect(myNumberSequencer.previousBefore(2)).to(equal(1))
+            }
+        }
+        
+        context("when constructed with an interval") {
+            beforeEach { myNumberSequencer = NumberSequencer(interval:2) }
+            
+            it("nextAfter: returns the sum of the argument and the interval") {
+                expect(myNumberSequencer.nextAfter(2)).to(equal(4))
+            }
+            
+            it("previousBefore: returns the difference between the argument and the interval") {
+                expect(myNumberSequencer.previousBefore(2)).to(equal(0))
+            }
+        }
+    }
+}
+```
 When nesting `describe`/`context` blocks, the `beforeEach` blocks for all the containing contexts of an `it` block are run (from outermost to innermost) before the `it` block is executed.
 
 You can also provide an `afterEach` block which is run after each `it` block.  This is often useful for cleaning up resources or resetting global state.  When nested, these are run from the innermost to outermost.
@@ -153,6 +271,8 @@ If you want to run your own code before or after every spec, simply declare a cl
 the `+beforeEach` and/or `+afterEach` methods.
 
 ## Matchers
+
+Note that Cedar's matchers aren't available in Swift tests as they are implemented in Objective-C++. We use Cedar with the venerable [Nimble](https://github.com/Quick/Nimble) matcher library to get effectively similar functionality, you should check it out if you're using Swift.
 
 Cedar's matchers allow you to perform assertions in your tests with two different flavors of syntax, depending on your style preferences.  Many developers are accustomed to writing assertions as expectations in the spirit of behavior-driven development; Cedar has a rich DSL of expectations which can be expressed with a concise `should` syntax which should be comfortable for developers coming from RSpec.  For example:
 
@@ -323,6 +443,8 @@ describe(@"An apple", ^{
 
 Doubles provide a way for you record the messages sent to an object so that you can verify them later.  You can also create a fake of a class or protocol and use it in place of a real object.  This makes them extremely useful in isolating your object under test.  If you want to learn how test doubles can be used a good place to start is Martin Fowler's seminal [Mocks Aren't Stubs](http://martinfowler.com/articles/mocksArentStubs.html).
 
+Note that Cedar doubles make use of C++ and extensive dynamism offered by the Objective-C runtime. These features are [simply not available on Swift](http://blog.pragmaticengineer.com/swift-the-only-modern-language-with-no-mocking-framework/). This means you'll have to rely on creating hand built doubles, although you can [get some help generating them](https://github.com/tjarratt/Xcode-Better-Refactor-Tools).
+
 ```objective-c
 // spy on existing object
 spy_on(someInstance);
@@ -422,8 +544,16 @@ NSArray *someMethodMessages = [(id<CedarDouble>)spy sent_messages_with_selector:
 
 If you'd like to specify but not implement an example you can do so like this:
 
+Objective-C:
+
 ```objective-c
 it(@"should do something eventually", PENDING);
+```
+
+Swift:
+
+```swift
+it("should do something eventually", PENDING)
 ```
 
 The spec runner will not try to run this example, but report it as pending.  The
