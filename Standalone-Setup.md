@@ -30,13 +30,13 @@ Because the tests themselves are a separate application, you also need to add an
 	1. Add cedar as a dependency to this application, similar to how it is added to a test bundle on the [[Installation]] page.
         1. Rename the `main.m` file in your Spec App to `main.mm`
 	1. Edit the `main.mm` file in your Spec App, and change it to the following:
-		```
+		```objective-c
 		#import <Cedar/Cedar.h>
 
 		int main (int argc, const char *argv[]) {
 		    @autoreleasepool {
  		        return CDRRunSpecs();
-                    }
+ 		    }
 		}
 		```
 		
