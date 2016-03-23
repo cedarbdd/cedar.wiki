@@ -8,6 +8,7 @@ Using CocoaPods is the easiest way to install and get started with Cedar. It'll 
 
 * If CocoaPods is not already installed on your system then `gem install cocoapods`
 * Run `pod init` in the root of your project if it doesn't already have a Podfile
+* If you're using Swift, you have to build your pods as frameworks, so make sure to add `use_frameworks!` to the Podfile
 * Assuming you are working with a newly-created Xcode project named 'MyApp', add the Cedar pod as a dependecy of it's tests in the Podfile like so:
 
 ```
