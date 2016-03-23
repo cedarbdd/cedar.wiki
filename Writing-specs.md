@@ -30,11 +30,11 @@ describe(@"NumberSequencer", ^{
 SPEC_END
 ```
 
-Swift looks a little bit different. Since Swift deals with modules rather than individual files as dependencies it requires a `@testable import` of the module containing the code you want to test (typically, it's your app):
+Swift looks a little bit different. Since Swift deals with modules rather than individual files as dependencies it requires a `@testable import` of the module containing the code you want to test (typically, it's your app). You'll probably also want a matcher library (like [Nimble](https://github.com/Quick/Nimble)) since Cedar matchers don't work with Swift:
 
 ```swift
 import Cedar
-import Nimble //Cedar matchers use C++ so you'll need to use a different matcher library for Swift
+import Nimble
 @testable import MyApp
 
 class NumberSequencerSpec: CDRSpec {
