@@ -374,7 +374,7 @@ library's expect function.
 Cedar supports shared example groups; you can declare them in one of two ways:
 either inline with your spec declarations, or separately.
 
-Declaring shared examples inline with your specs is the simplest:
+Declaring shared examples inline with your specs is the simplest. In Objective-C:
 
 ```objective-c
 SPEC_BEGIN(FooSpecs)
@@ -396,8 +396,30 @@ describe(@"Something else that shares behavior", ^{
 SPEC_END
 ```
 
+And Swift:
+
+```swift
+class FooSpecs: CDRSpec {
+    override func declareBehaviors() {
+        sharedExamplesFor("a similarly-behaving thing") { context in
+            it("should do something common") {
+                //...
+            }
+        }
+        
+        describe("something that shares behavior") {
+            itShouldBehaveLike("a similarly-behaving thing")
+        }
+        
+        describe("something else that shares behavior") {
+            itShouldBehaveLike("a similarly-behaving thing")
+        }
+    }
+}
+```
+
 Sometimes you'll want to put shared examples in a separate file so you can use
-them in several specs across different files.  You can do this using macros
+them in several specs across different files.  In Objective-C, you can do this using macros
 specifically for declaring shared example groups:
 
 ```objective-c
@@ -412,9 +434,23 @@ sharedExamplesFor(@"a thing with globally common behavior", ^(NSDictionary *shar
 SHARED_EXAMPLE_GROUPS_END
 ```
 
+In Swift, you just making a subclass of a special container for these, a `CDRSharedExampleGroupPool`:
+
+```swift
+class GloballyCommonSharedSpecs: CDRSharedExampleGroupPool {
+    override func declareSharedExampleGroups() {
+        sharedExamplesFor("a thing with globally common behavior") { context in
+            it("should do something really common") {
+                //...
+            }
+        }
+    }
+}
+```
+
 The context dictionary allows you to pass example-specific state into the shared
 example group.  You can populate the context dictionary available on the SpecHelper
-object, and each shared example group will receive it:
+object, and each shared example group will receive it. For example, in Objective-C:
 
 ```objective-c
 sharedExamplesFor(@"a red thing", ^(NSDictionary *sharedContext) {
@@ -439,6 +475,50 @@ describe(@"An apple", ^{
 });
 ```
 
+Swift:
+
+```swift
+sharedExamplesFor("a red thing") { context in
+    it("should be red") {
+        let thing = context["thing"] as! Thing
+        expect(thing.color).to(equal(red))
+    }
+}
+
+describe("A fire truck") {
+    beforeEach {
+        CDRSpecHelper.specHelper().sharedExampleContext["thing"] = FireTruck()
+    }
+    itShouldBehaveLike("a red thing")
+}
+
+describe("An apple") {
+    beforeEach {
+        CDRSpecHelper.specHelper().sharedExampleContext["thing"] = Apple()
+    }
+    itShouldBehaveLike("a red thing")
+}
+```
+
+You can also pass values to the context with this slightly more terse syntax. Objective-C:
+
+```objective-c
+describe(@"An apple", ^{
+    itShouldBehaveLike(@"a red thing", ^(NSMutableDictionary *context) {
+        context[@"thing"] = [Apple apple];
+    });
+});
+```
+
+Swift:
+
+```swift
+describe("A fire truck") {
+    itShouldBehaveLike("a red thing") { context in
+        context["thing"] = FireTruck()
+    }
+}
+```
 ## Doubles
 
 Doubles provide a way for you record the messages sent to an object so that you can verify them later.  You can also create a fake of a class or protocol and use it in place of a real object.  This makes them extremely useful in isolating your object under test.  If you want to learn how test doubles can be used a good place to start is Martin Fowler's seminal [Mocks Aren't Stubs](http://martinfowler.com/articles/mocksArentStubs.html).
