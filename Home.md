@@ -1,8 +1,10 @@
-## Cedar, BDD style testing for Objective-C
+## Cedar, BDD style testing for Objective-C and Swift
 [![Build Status](https://travis-ci.org/pivotal/cedar.png?branch=master)](https://travis-ci.org/pivotal/cedar)<br/>
 
-Cedar is a self-contained behavior driven development (BDD) framework for Objective-C.  It provides improvements in clarity and better organizational facilities than the tools provided by OCUnit.  It comes with built-in matchers, test doubles and fakes.
 
+Cedar is a self-contained behavior driven development (BDD) framework for Objective-C and Swift.  It provides improvements in clarity and better organizational facilities than the tools provided by XCTest/OCUnit.  In environments where C++ is available, it also provides powerful built-in matchers, test doubles and fakes.
+
+Objective-C:
 ```objective-c
 describe(@"Cedar", ^{
 	it(@"is great for testing Objective-C code", ^{
@@ -11,12 +13,13 @@ describe(@"Cedar", ^{
 });
 ```
 
+Swift:
 ```swift
 class CedarSpec: CDRSpec {
     override func declareBehaviors() {
         describe("Cedar") {
-            it("also works great in Swift with a matcher framework like Nimble") {
-                expect(CedarSpec.description()).to(equal("your favorite Swift BDD tool"))
+            it("also works great with Swift") {
+                expect(yourTests).to(beClearer())
             }
         }
     }
