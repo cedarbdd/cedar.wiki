@@ -88,17 +88,6 @@ Installing cedar as a git submodule is useful if you want access to it's git his
 	
 You can now select different branches or selectively upgrade your Cedar submodule. Check out [[Getting Started]] to start using Cedar right now.
 
-## Always do this after adding the dependency:
-Once Cedar is installed (with CocoaPods or gitsubmodules) you will need to rename the main.m file in the specs group support files to main.mm, and change the implementation of the method to return the value of the spec, as follows:
-
-```
-int main(int argc, char * argv[]) {
-    @autoreleasepool {
-        return CDRRunSpecs();
-    }
-}
-```
-
 ### Installing templates and snippets
 
 Installation of file templates and snippets is recommended, as it will simplify creation of Cedar spec files. The [[Getting Started]] page has a list of them and what they do. Here's how to install the latest released version of these into Xcode:
