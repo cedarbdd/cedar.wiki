@@ -10,6 +10,18 @@ describe(@"Cedar", ^{
 	});
 });
 ```
+
+```swift
+class CedarSpec: CDRSpec {
+    override func declareBehaviors() {
+        describe("Cedar") {
+            it("also works great in Swift with a matcher framework like Nimble") {
+                expect(CedarSpec.description()).to(equal("your favorite Swift BDD tool"))
+            }
+        }
+    }
+}
+```
 		
 ## What's here:
 
