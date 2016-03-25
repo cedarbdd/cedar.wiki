@@ -359,7 +359,20 @@ These matchers use C++ templates for type deduction, which requires that your sp
 using namespace Cedar::Matchers;
 ```
 
-You can also add your own matchers without modifying the Cedar library.  Check the [[Configuration]] page for details.
+You can easily declare your own matchers with this convenient block syntax:
+
+```
+// Defined in your spec, or in a test helper somewhere:
+CedarBlockMatcher be_a_palindrome = matcher(^(NSString *subject) {
+    subject = [subject lowercaseString];
+    return [subject isEqual:[subject reversedString]]; // -reversedString defined elsewhere
+}).with_failure_message_end(@"be a palindrome")();
+
+it(@"should match palindromes", ^{
+    @"Anna" should be_a_palindrome; // passes
+    @"Tom" should be_a_palindrome; // fails with: Expected <Tom> to be a palindrome
+});
+```
 
 Note: If you decide to use another matcher library that uses `expect(...)` to
 build its expectations (e.g. [Expecta](http://github.com/petejkim/expecta)) you
