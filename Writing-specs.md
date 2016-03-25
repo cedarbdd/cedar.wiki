@@ -361,7 +361,7 @@ using namespace Cedar::Matchers;
 
 You can easily declare your own matchers with this convenient block syntax:
 
-```
+```objective-c
 // Defined in your spec, or in a test helper somewhere:
 CedarBlockMatcher be_a_palindrome = matcher(^(NSString *subject) {
     subject = [subject lowercaseString];
