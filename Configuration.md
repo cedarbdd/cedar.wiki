@@ -142,3 +142,9 @@ namespace Cedar { namespace Matchers { namespace Stringifiers {
     }
 }}}
 ```
+
+## Configuring Test Runs
+
+### Specifying random seed
+
+If you want to run with a particular seed, set the `CEDAR_RANDOM_SEED` environment variable.
