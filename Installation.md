@@ -1,5 +1,14 @@
 # Available installation methods
-You can add Cedar to your project using CocoaPods (recommended) or as a cross-project submodule dependency using git.
+You can add Cedar to your project using Carthage, CocoaPods, or as a cross-project submodule dependency using git.
+
+## Carthage method
+[Carthage](https://github.com/Carthage/Carthage) is intended to be the simplest way to add frameworks to your Cocoa application according to the project's home page. Quite simply, it will build your dependencies as dynamic frameworks and allow you to integrate them into your project as you see fit.
+
+* If Carthage is not already installed on your system, install it using Homebrew with `brew install carthage`
+* Create or add a line to your project's `Cartfile.private` file (for test dependencies), such as `github "cedarbdd/Cedar" ~> 1.0`
+* Run `carthage update` (note, this command has many sub-options; read its help page for more info on caching builds, etc.)
+* Add the generated `Cedar.framework` to your test suite's linker phase, as well as the Carthage copy frameworks phase outlined in Carthage's getting started instructions.
+* That's it! Start writing specs using Cedar!
 
 ## CocoaPods method
 [CocoaPods](http://cocoapods.org) is a dependency manager for Swift and Objective-C Cocoa projects, which automates and simplifies the process of using 3rd-party libraries in your projects.
